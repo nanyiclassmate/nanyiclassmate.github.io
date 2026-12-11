@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>电力系统继电保护笔记（五）：第五章 自动重合闸 | 埠渝</title><meta name="author" content="Lambert"><meta name="copyright" content="Lambert"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本章对应手写笔记第 42～45 页（共 4 张原图），完整梳理架空输电线路自动重合闸（ARC）的提出背景、分类（单相&#x2F;三相&#x2F;综合重合闸）、动作与整组复归流程、严禁重合的三种工况、双侧电源线路的检无压与检同期配合原则、自动重合闸与继电保护配合的前加速与后加速，以及超高压单相重合闸的选相与潜供电流机理，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论">
+<meta property="og:type" content="article">
+<meta property="og:title" content="电力系统继电保护笔记（五）：第五章 自动重合闸">
+<meta property="og:url" content="https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/index.html">
+<meta property="og:site_name" content="埠渝">
+<meta property="og:description" content="本章对应手写笔记第 42～45 页（共 4 张原图），完整梳理架空输电线路自动重合闸（ARC）的提出背景、分类（单相&#x2F;三相&#x2F;综合重合闸）、动作与整组复归流程、严禁重合的三种工况、双侧电源线路的检无压与检同期配合原则、自动重合闸与继电保护配合的前加速与后加速，以及超高压单相重合闸的选相与潜供电流机理，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nanyiclassmate.github.io/images/relay-protection/ch05-01.jpg">
+<meta property="article:published_time" content="2026-12-11T17:03:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T09:54:06.919Z">
+<meta property="article:author" content="Lambert">
+<meta property="article:tag" content="电力系统继电保护">
+<meta property="article:tag" content="铁路知识">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="自动重合闸">
+<meta property="article:tag" content="检同期">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://nanyiclassmate.github.io/images/relay-protection/ch05-01.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "电力系统继电保护笔记（五）：第五章 自动重合闸",
+  "url": "https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/",
+  "image": "https://nanyiclassmate.github.io/images/relay-protection/ch05-01.jpg",
+  "datePublished": "2026-12-11T17:03:00.000Z",
+  "dateModified": "2026-12-11T09:54:06.919Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lambert",
+      "url": "https://nanyiclassmate.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '电力系统继电保护笔记（五）：第五章 自动重合闸',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/mulu.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/english/"><i class="fa-fw fas fa-language"></i><span> 英语学习</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-train"></i><span> 铁路知识</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/railway/"><span> 🚆 铁路知识总览</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E9%AB%98%E5%8E%8B%E7%94%B5%E5%B7%A5%E7%9F%A5%E8%AF%86/"><span> ⚡ 高压电工知识</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E5%8F%98%E7%94%B5%E5%80%BC%E7%8F%AD%E5%91%98%E5%AE%9A%E8%81%8C%E8%80%83%E8%AF%95/"><span> 🔌 变电值班员定职考试</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/"><span> 🛡️ 电力系统继电保护</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-pen"></i><span> 随笔</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2025/03/14/%E6%88%91%E4%BB%AC%E7%9A%84%E6%95%85%E4%BA%8B/"><span> 💑 我们的故事</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%97%A5%E8%AE%B0/"><span> 📝 日记频道</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%80%9D%E8%80%83/"><span> 🤔 思考感悟</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/travel/"><i class="fa-fw fas fa-plane"></i><span> 旅游打卡</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/code/"><i class="fa-fw fas fa-code"></i><span> Code学习</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/images/relay-protection/ch05-01.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/images/bu.jpg" alt="Logo"><span class="site-name">埠渝</span></a><a class="nav-page-title" href="/"><span class="site-name">电力系统继电保护笔记（五）：第五章 自动重合闸</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/english/"><i class="fa-fw fas fa-language"></i><span> 英语学习</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-train"></i><span> 铁路知识</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/railway/"><span> 🚆 铁路知识总览</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E9%AB%98%E5%8E%8B%E7%94%B5%E5%B7%A5%E7%9F%A5%E8%AF%86/"><span> ⚡ 高压电工知识</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E5%8F%98%E7%94%B5%E5%80%BC%E7%8F%AD%E5%91%98%E5%AE%9A%E8%81%8C%E8%80%83%E8%AF%95/"><span> 🔌 变电值班员定职考试</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/"><span> 🛡️ 电力系统继电保护</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-pen"></i><span> 随笔</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2025/03/14/%E6%88%91%E4%BB%AC%E7%9A%84%E6%95%85%E4%BA%8B/"><span> 💑 我们的故事</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%97%A5%E8%AE%B0/"><span> 📝 日记频道</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%80%9D%E8%80%83/"><span> 🤔 思考感悟</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/travel/"><i class="fa-fw fas fa-plane"></i><span> 旅游打卡</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/code/"><i class="fa-fw fas fa-code"></i><span> Code学习</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">电力系统继电保护笔记（五）：第五章 自动重合闸</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-11T17:03:00.000Z" title="发表于 2026-12-11 17:03:00">2026-12-11</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-11T09:54:06.919Z" title="更新于 2026-12-11 09:54:06">2026-12-11</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/">铁路知识</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/">电力系统继电保护</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
+<p>本章对应手写笔记第 42～45 页（共 4 张原图），完整梳理架空输电线路<strong>自动重合闸（ARC）<strong>的提出背景、分类（单相&#x2F;三相&#x2F;综合重合闸）、动作与整组复归流程、<strong>严禁重合的三种工况</strong>、双侧电源线路的</strong>检无压与检同期配合原则</strong>、自动重合闸与继电保护配合的<strong>前加速与后加速</strong>，以及超高压<strong>单相重合闸的选相与潜供电流</strong>机理，章末附完整网格化总结表。</p>
+</blockquote>
+<h3 id="📚-电力系统继电保护笔记系列导航"><a href="#📚-电力系统继电保护笔记系列导航" class="headerlink" title="📚 电力系统继电保护笔记系列导航"></a>📚 电力系统继电保护笔记系列导航</h3><ol>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/">第一章：绪论</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/">第二章：电网的电流保护</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/">第三章：电网的距离保护</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/">第四章：输电线路纵联保护</a></li>
+<li><strong>第五章：自动重合闸</strong>（本文）</li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%85%AD%EF%BC%89%E7%94%B5%E5%8A%9B%E5%8F%98%E5%8E%8B%E5%99%A8%E4%BF%9D%E6%8A%A4/">第六章：电力变压器保护</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%83%EF%BC%89%E6%AF%8D%E7%BA%BF%E4%BF%9D%E6%8A%A4/">第八章：母线保护</a></li>
+</ol>
+<hr>
+<h2 id="一、自动重合闸（ARC）的基本概念、分类与动作规则"><a href="#一、自动重合闸（ARC）的基本概念、分类与动作规则" class="headerlink" title="一、自动重合闸（ARC）的基本概念、分类与动作规则"></a>一、自动重合闸（ARC）的基本概念、分类与动作规则</h2><h3 id="1-为什么要采用自动重合闸？"><a href="#1-为什么要采用自动重合闸？" class="headerlink" title="1. 为什么要采用自动重合闸？"></a>1. 为什么要采用自动重合闸？</h3><ol>
+<li><strong>瞬时性故障占绝大多数</strong>：实际电力系统（尤其是架空输电线路）运行中，绝大多数短路故障属于<strong>瞬时性故障</strong>（如雷击闪络、大风吹碰树枝、鸟害&#x2F;小动物短接等）。当故障发生后，由于继电保护装置动作迅速，一次设备本身通常并未受到永久性物理损伤。</li>
+<li><strong>故障电弧与异物的自清除效应</strong>：短路点电流极大，在极短时间内释放的电弧热量足以烧断树枝等异物；断路器跳闸切断电源后，故障点电弧熄灭、绝缘介质迅速去游离恢复绝缘强度。</li>
+<li><strong>极高的重合成功率</strong>：运行统计经验表明，架空线路故障中绝大多数（笔记记述高达 $80\% \sim 90\%$ 乃至更高比例）为瞬时性故障。在断路器跳开后经短暂无电流间隔自动重新合上断路器的装置称为<strong>自动重合闸装置</strong>，可大幅缩短停电时间、提高供电可靠性与系统暂态稳定性。（注：电缆线路故障多为绝缘击穿的永久性故障，一般不投入自动重合闸。）</li>
+</ol>
+<h3 id="2-自动重合闸的三种分类"><a href="#2-自动重合闸的三种分类" class="headerlink" title="2. 自动重合闸的三种分类"></a>2. 自动重合闸的三种分类</h3><ol>
+<li><strong>单相自动重合闸</strong>：<ul>
+<li>线路发生<strong>单相接地短路</strong>时，保护只跳开接地故障的那一相断路器，随后进行一次单相重合：若重合于瞬时性故障，则全线恢复正常运行；若重合于永久性故障，则跳开三相断路器不再重合（发生相间短路时直接跳开三相不重合）。</li>
+</ul>
+</li>
+<li><strong>三相自动重合闸</strong>：<ul>
+<li><strong>无论线路发生何种类型的故障</strong>，保护均将三相断路器一起跳开，然后进行一次三相重合：若重合于瞬时性故障，则恢复正常运行；若重合于永久性故障，则再次跳开三相断路器不再重合。</li>
+</ul>
+</li>
+<li><strong>综合自动重合闸</strong>：<ul>
+<li>结合前两者：当发生<strong>单相接地故障</strong>时，跳开单相、重合单相；当发生**相间短路（除单相故障以外的故障）**时，跳开三相、重合三相。无论哪种情况，若重合于瞬时性故障则恢复正常运行，若重合于永久性故障则最终跳开三相断路器不再重合。</li>
+</ul>
+</li>
+</ol>
+<h3 id="3-一次自动重合闸的动作与整组复归流程"><a href="#3-一次自动重合闸的动作与整组复归流程" class="headerlink" title="3. 一次自动重合闸的动作与整组复归流程"></a>3. 一次自动重合闸的动作与整组复归流程</h3><p>$$\text{保护动作跳闸} \longrightarrow \text{重合闸启动} \longrightarrow \text{重合延时（如 } 0.5\text{ s}\sim 1.0\text{ s}\text{）} \longrightarrow \text{发出合闸脉冲} \begin{cases} \checkmark\ \text{瞬时故障：合闸成功，经整组复归时间（约 } 15\text{ s}\text{）恢复准备下一次动作} \\ \times\ \text{永久故障：保护再次动作永跳（整组复归未完成前闭锁第二次重合）} \end{cases}$$</p>
+<blockquote>
+<p><strong>“整组复归（约 $15\text{ s} \sim 25\text{ s}$）”的作用</strong>：保证一次自动重合闸装置对同一次故障<strong>严格只重合一次</strong>！只有当合闸成功并持续稳定运行满 $15\text{ s}$ 充满电（复归）后，重合闸才恢复具备下一次动作的能力。</p>
+</blockquote>
+<h3 id="4-自动重合闸绝对不应动作（必须闭锁）的三种核心情况"><a href="#4-自动重合闸绝对不应动作（必须闭锁）的三种核心情况" class="headerlink" title="4. 自动重合闸绝对不应动作（必须闭锁）的三种核心情况"></a>4. 自动重合闸绝对不应动作（必须闭锁）的三种核心情况</h3><ol>
+<li><strong>由值班人员人为手动（或遥控）分闸断路器 $\text{QF}$ 时</strong>；</li>
+<li><strong>人为手动合入断路器 $\text{QF}$ 于故障线路上（手合于故障）时</strong>：此时故障大概率是遗留接地线或检修缺陷等永久性故障，保护加速跳闸后严禁重合；</li>
+<li><strong>当断路器 $\text{QF}$ 本身存在问题（不具备再次跳合闸条件）时</strong>：例如断路器弹簧未储能、液压&#x2F;SF6气压过低闭锁、跳合闸次数超限，或属于<strong>母线保护、断路器失灵保护</strong>等规定闭锁重合闸的保护动作跳闸时。</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch05-01.jpg" alt="第五章自动重合闸介绍、分类与不应动作情况" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 42 页）：自动重合闸背景、单相/三相/综合重合闸分类、整组复归流程及闭锁条件</figcaption>
+</figure>
+
+<hr>
+<h2 id="二、双侧电源线路的三相重合闸：检同期与检无压"><a href="#二、双侧电源线路的三相重合闸：检同期与检无压" class="headerlink" title="二、双侧电源线路的三相重合闸：检同期与检无压"></a>二、双侧电源线路的三相重合闸：检同期与检无压</h2><h3 id="1-双侧电源线路为什么必须检验同期条件？"><a href="#1-双侧电源线路为什么必须检验同期条件？" class="headerlink" title="1. 双侧电源线路为什么必须检验同期条件？"></a>1. 双侧电源线路为什么必须检验同期条件？</h3><ol>
+<li><strong>两侧系统失步滑差机理</strong>：假设正常运行时联络线有功功率 $P$ 由 $M$ 侧送往 $N$ 侧。当联络线发生故障、两侧断路器 $\boxed{1}$、$\boxed{2}$ 跳开且无其他强联系通道时，送端 $M$ 侧发电机组因甩去负荷而转速升高、<strong>频率上升（$f_M \uparrow$）</strong>；受端 $N$ 侧系统因缺失输入功率而转速降低、<strong>频率下降（$f_N \downarrow$）</strong>。由于两侧频率不一致（$f_M \ne f_N$），两侧母线电压相量 $\dot{U}_M$ 与 $\dot{U}_N$ 会发生持续相对旋转，相角差越来越大。</li>
+<li><strong>非同期合闸的严重危害</strong>：若在 $\dot{U}_M$ 与 $\dot{U}_N$ 相位恰好完全相反（相角差 $180^\circ$，电势差达 $2U_\varphi$）的瞬间盲目合闸，将产生比三相出口短路还要严重的<strong>巨大非同期冲击电流</strong>，不仅使保护再次跳闸，更会严重冲击损坏发电机大轴与变压器绕组！</li>
+<li><strong>同期合闸的三个基本条件</strong>：<br>$$U_M = U_N \text{（电压幅值相等）}, \qquad f_M = f_N \text{（频率相等）}, \qquad \varphi_M = \varphi_N \text{（相位角相同）}$$<br>（实际工程允许三者的差值 $\Delta U, \Delta f, \Delta \delta$ 均在整定的允许同步容差范围内。）</li>
+</ol>
+<h3 id="2-“检无压-检同期”双侧重合闸的配合方式与两条铁律"><a href="#2-“检无压-检同期”双侧重合闸的配合方式与两条铁律" class="headerlink" title="2. “检无压 + 检同期”双侧重合闸的配合方式与两条铁律"></a>2. “检无压 + 检同期”双侧重合闸的配合方式与两条铁律</h3><ol>
+<li><strong>先后合闸配合过程</strong>：<ul>
+<li>当保护跳开线路两侧断路器 $\boxed{1}$、$\boxed{2}$ 后，故障电弧熄灭，整条输电线路处于<strong>无电压状态</strong>；</li>
+<li>规定投入**“检无压”<strong>功能的一侧（如 $\boxed{1}$ 侧）检测到线路确实无电压后</strong>率先合闸**：若故障是永久性的，则由 $\boxed{1}$ 侧保护加速再次跳开（对侧 $\boxed{2}$ 根本无需合闸，少受一次短路冲击！）；若故障是瞬时性的，则 $\boxed{1}$ 侧合闸成功，全线恢复带电；</li>
+<li>随后，投入**“检同期”<strong>功能的对侧（$\boxed{2}$ 侧）检测到线路已恢复有电压，立即比较本侧母线电压与线路侧电压是否满足</strong>同期条件**，满足同期条件时发出合闸指令合上 $\boxed{2}$ 断路器，完成全线恢复并列运行！</li>
+</ul>
+</li>
+<li><strong>现场运行投退的两条铁律</strong>：<ul>
+<li><strong>铁律一（严禁两侧同投检无压）</strong>：虽然两侧装置硬件&#x2F;软件上都具备检无压和检同期压板，但<strong>同一时刻绝对只允许一侧投入检无压，严禁两侧同时投入检无压</strong>（否则线路无压时两侧同时盲目抢合，必然演变为非同期合闸事故）！</li>
+<li><strong>铁律二（检无压侧必须同时投入检同期）</strong>：<strong>投入“检无压”功能的一侧断路器，必须同时投入“检同期”功能</strong>（两者构成“或门”启动重合）！原因在于：万一检无压侧断路器因故跳开无压合闸较慢，或者检无压侧断路器发生单侧误碰偷跳（此时对侧 $\boxed{2}$ 并未跳开，线路始终带电有压，“检无压”条件不满足），有了并投的“检同期”功能，该侧依然能够通过检同期顺利重新合上断路器！</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch05-02.jpg" alt="第五章检同期与检无压重合闸" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 43 页）：双侧电源失步相量图、同期三条件及“检无压/检同期”配合铁律</figcaption>
+</figure>
+
+<hr>
+<h2 id="三、自动重合闸与继电保护的配合：前加速与后加速"><a href="#三、自动重合闸与继电保护的配合：前加速与后加速" class="headerlink" title="三、自动重合闸与继电保护的配合：前加速与后加速"></a>三、自动重合闸与继电保护的配合：前加速与后加速</h2><h3 id="1-重合闸前加速保护动作（“前加速”）"><a href="#1-重合闸前加速保护动作（“前加速”）" class="headerlink" title="1. 重合闸前加速保护动作（“前加速”）"></a>1. 重合闸前加速保护动作（“前加速”）</h3><ol>
+<li><strong>提出背景</strong>：在多级串联单电源辐射形配电网中，电流Ⅲ段按阶梯时限配合（例如从末端到电源侧依次为 $0.5\text{ s} \to 1.0\text{ s} \to 1.5\text{ s}$），越靠近电源侧故障电流越大，但切除延时反而越长。</li>
+<li><strong>前加速动作逻辑</strong>：只在<strong>靠近电源侧的总出口断路器 $\text{QF}$</strong> 上装设一套自动重合闸与前加速回路：<ul>
+<li><strong>第一次跳闸（重合前加速，无选择性）</strong>：网络上任何一段线路（如远端 $k$ 点）发生短路时，电源侧保护<strong>不考虑选择性，立即无延时（$0\text{ s}$ 瞬时）跳开电源侧总断路器 $\text{QF}$</strong> 快速熄弧，随后自动重合闸进行一次重合；</li>
+<li><strong>重合后结果</strong>：若为<strong>瞬时性故障</strong>（占绝大多数），重合成功，全网极快恢复正常供电；若重合于<strong>永久性故障</strong>，此时前加速回路已被闭锁退出，各级保护<strong>恢复带阶梯时限的选择性配合</strong>，最终由故障段本级断路器有选择性地跳闸隔离永久故障。</li>
+</ul>
+</li>
+<li><strong>优缺点与适用场合</strong>：<ul>
+<li><strong>优点</strong>：瞬时性故障切除极快，且只需在电源侧装一套重合闸，设备简单经济；</li>
+<li><strong>缺点</strong>：<strong>第一次跳闸完全无选择性</strong>，会引起整条馈线干线短暂全停电；且一旦重合闸拒动或电源侧断路器合闸失败，将导致<strong>大面积停电扩大事故范围</strong>；</li>
+<li><strong>适用范围</strong>：主要仅用于 <strong>$35\text{ kV}$ 及以下</strong>发电厂或变电所引出的单电源直配辐射网。</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-重合闸后加速保护动作（“后加速”）"><a href="#2-重合闸后加速保护动作（“后加速”）" class="headerlink" title="2. 重合闸后加速保护动作（“后加速”）"></a>2. 重合闸后加速保护动作（“后加速”）</h3><ol>
+<li><strong>后加速动作逻辑</strong>：在<strong>每一条线路的断路器上均配置独立的保护与自动重合闸装置</strong>：<ul>
+<li><strong>第一次跳闸（重合前严格保选择性）</strong>：发生故障时，各线路保护严格按正常有选择性的方式动作（例如线路末端 $k$ 点处于Ⅰ段外、Ⅱ段内，则由本级保护 $\boxed{1}$ 的Ⅱ段经 $0.5\text{ s}$ 延时有选择性地跳开本级断路器，绝不影响上级非故障线路）；</li>
+<li><strong>重合后加速（永久故障瞬时切）</strong>：本级重合闸延时动作合闸后，若重合于<strong>永久性故障</strong>，则在合闸后约 $1\text{ s}$ 窗口内将本级带时限的保护段（Ⅱ段或Ⅲ段）的延时短接加速，<strong>不再等待 $0.5\text{ s}$ 或 $1.5\text{ s}$ 延时，立即瞬时跳开断路器</strong>永跳！</li>
+</ul>
+</li>
+<li><strong>优缺点与适用场合</strong>：<ul>
+<li><strong>优点</strong>：<strong>第一次跳闸完全保持了选择性</strong>（不会扩大短时停电范围），第二次重合于永久故障又能瞬时切除（减轻设备二次热冲击与系统稳定破坏，且不受重合闸拒动扩大停电的威胁）；</li>
+<li><strong>缺点</strong>：第一次切除Ⅰ段范围外故障可能带有Ⅱ段短延时，且需要<strong>每个断路器均装设保护与重合闸</strong>，设备投资较高；</li>
+<li><strong>适用范围</strong>：<strong>$35\text{ kV}$ 以上高压及超高压电网全部广泛采用重合闸后加速方式</strong>。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch05-03.jpg" alt="第五章重合闸前加速与后加速" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 44 页）：重合闸前加速与重合闸后加速的动作过程、优缺点及适用范围</figcaption>
+</figure>
+
+<hr>
+<h2 id="四、单相自动重合闸的故障选相与潜供电流"><a href="#四、单相自动重合闸的故障选相与潜供电流" class="headerlink" title="四、单相自动重合闸的故障选相与潜供电流"></a>四、单相自动重合闸的故障选相与潜供电流</h2><h3 id="1-单相重合闸的故障选相与非全相运行防误动"><a href="#1-单相重合闸的故障选相与非全相运行防误动" class="headerlink" title="1. 单相重合闸的故障选相与非全相运行防误动"></a>1. 单相重合闸的故障选相与非全相运行防误动</h3><ol>
+<li><strong>故障选相元件原理</strong>：单相自动重合闸的前提是在发生单相接地短路时必须准确识别出哪一相是故障相（仅跳开该故障相）。故障相具有明显的单相特征：<br>$$\begin{cases} U_\varphi \downarrow &amp; \text{（故障相相电压显著下降）} \\ I_\varphi \uparrow &amp; \text{（故障相相电流显著上升）} \\ Z_\varphi = \dfrac{U_\varphi \downarrow}{I_\varphi \uparrow} \downarrow &amp; \text{（故障相测量阻抗显著下降）} \end{cases}$$<br>工程上常据此构成低电压选相、相电流差突变量选相、序分量相位选相或阻抗选相元件。</li>
+<li><strong>非全相运行期间对其他保护的影响及对策</strong>：<ul>
+<li>单相断路器跳开到重合之前的<strong>非全相运行（两相运行）期间</strong>，三相严重不对称，系统将持续出现很大的<strong>负序电压、负序电流、零序电压、零序电流</strong>；</li>
+<li>若不采取措施，反应零序电流（如灵敏零序Ⅰ段）、负序分量或相间阻抗的其他保护段可能误动作跳开其余两健康相，使单相重合闸失败；</li>
+<li><strong>对策</strong>：在单相重合闸启动后的非全相运行期间，<strong>自动闭锁（退出）会受非全相运行影响误动的保护段</strong>（同时保留能躲过非全相振荡的不灵敏段及健全相后备保护）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-超高压单相重合闸的“潜供电流”形成机理与影响"><a href="#2-超高压单相重合闸的“潜供电流”形成机理与影响" class="headerlink" title="2. 超高压单相重合闸的“潜供电流”形成机理与影响"></a>2. 超高压单相重合闸的“潜供电流”形成机理与影响</h3><p>当超高压长距离输电线路发生单相（如 $C$ 相）接地短路、且<strong>故障相 $C$ 相两侧断路器均已跳开</strong>后，故障点接地电弧并不会立刻熄灭，而是继续有电流流过故障点电弧通道，这股由非故障带电相耦合维持的电流称为<strong>潜供电流</strong>：</p>
+<ol>
+<li><strong>静电耦合分量（相间电容耦合）</strong>：继续正常带高电压运行的 $A, B$ 两非故障相，通过导线之间的<strong>相间分布电容 $C_m$</strong> 对已断开的故障相 $C$ 持续充电耦合，使断开的故障相上仍存在很高的静电感应残压，经接地点入地形成容性潜供电流。</li>
+<li><strong>电磁耦合分量（相间互感耦合）</strong>：继续输送大负荷功率的 $A, B$ 两非故障相流过很大的负荷电流，通过平行导线间的<strong>相间电磁互感 $M$</strong> 在断开的故障相导线上感应出纵向电动势，该感应电动势经故障接地点与故障相对地分布电容构成回路，形成感性潜供电流。</li>
+<li><strong>对单相重合闸的影响</strong>：潜供电流维持了短路点电弧燃烧、阻碍电弧通道去游离恢复绝缘，迫使超高压线路<strong>不得不延长单相自动重合闸的动作延时（无电流间隔时间）</strong>（工程上在 $500\text{ kV}$ 及以上超高压长线路常通过在并联电抗器中性点加装<strong>小电抗</strong>来谐振补偿消除潜供电流，从而缩短单相重合闸时间）。</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch05-04.jpg" alt="第五章单相重合闸选相与潜供电流机理" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 45 页）：单相重合闸选相特征、非全相运行闭锁及静电/电磁耦合潜供电流图解</figcaption>
+</figure>
+
+<hr>
+<h2 id="📌-本章总结归纳"><a href="#📌-本章总结归纳" class="headerlink" title="📌 本章总结归纳"></a>📌 本章总结归纳</h2><h3 id="1-重合闸“前加速”与“后加速”全方位对比表"><a href="#1-重合闸“前加速”与“后加速”全方位对比表" class="headerlink" title="1. 重合闸“前加速”与“后加速”全方位对比表"></a>1. 重合闸“前加速”与“后加速”全方位对比表</h3><div class="table-wrap">
+<table class="exam-table">
+  <thead>
+    <tr>
+      <th style="width:18%">对比项目</th>
+      <th style="width:41%">重合闸前加速（加速在重合前）</th>
+      <th style="width:41%">重合闸后加速（加速在重合后）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-proj">第一次跳闸动作</td>
+      <td><span class="fail-tag">无选择性</span>，电源侧总开关<strong>瞬时（$0\text{ s}$）跳闸</strong></td>
+      <td><strong>严格保持选择性</strong>（Ⅰ段瞬时，Ⅱ/Ⅲ段按阶梯延时跳本级开关）</td>
+    </tr>
+    <tr>
+      <td class="col-proj">重合于永久故障<br>（第二次跳闸）</td>
+      <td>退出加速，<strong>恢复带时限的选择性配合</strong>切除故障段</td>
+      <td>短接本级Ⅱ/Ⅲ段延时，<strong>瞬时（$0\text{ s}$）加速跳开本级开关</strong></td>
+    </tr>
+    <tr>
+      <td class="col-proj">重合闸拒动后果</td>
+      <td>电源侧已跳开无法恢复，<strong>扩大停电事故范围</strong></td>
+      <td>仅本故障线路停电，<strong>绝不扩大停电范围</strong></td>
+    </tr>
+    <tr>
+      <td class="col-proj">设备配置与适用电网</td>
+      <td>仅在靠近电源侧配 $1$ 套；仅用于 $35\text{ kV}$ 及以下单电源直配辐射线路</td>
+      <td>每台断路器均配置保护与重合闸；<strong>高压及超高压输电电网普遍采用</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="2-自动重合闸关键运行闭锁与配合要点速查表"><a href="#2-自动重合闸关键运行闭锁与配合要点速查表" class="headerlink" title="2. 自动重合闸关键运行闭锁与配合要点速查表"></a>2. 自动重合闸关键运行闭锁与配合要点速查表</h3><div class="table-wrap">
+<table class="exam-table">
+  <thead>
+    <tr>
+      <th style="width:22%">核心专题</th>
+      <th style="width:78%">必须掌握的定则与机理</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-proj">严禁重合的三种工况</td>
+      <td>① 值班员<strong>手动/遥控分闸</strong> $\text{QF}$；② <strong>手动合闸于故障线路</strong>（手合加速永跳）；③ <strong>断路器自身异常</strong>（气压/液压/储能不足）或母差/失灵保护动作闭锁</td>
+    </tr>
+    <tr>
+      <td class="col-proj">整组复归（$15\text{ s}$）</td>
+      <td>充电满 $15\text{ s} \sim 25\text{ s}$ 方可开放重合闸，确保同一次永久性故障<strong>只重合一次</strong>，绝不多次重复合于故障点</td>
+    </tr>
+    <tr>
+      <td class="col-proj">双侧电源检无压<br>与检同期配合</td>
+      <td>同期三条件：$U_M = U_N,\ f_M = f_N,\ \varphi_M = \varphi_N$；<br><strong>两条铁律</strong>：① 两侧<strong>绝不允许同时投入检无压</strong>；② <strong>投入检无压的一侧必须同时投入检同期</strong></td>
+    </tr>
+    <tr>
+      <td class="col-proj">单相重合闸潜供电流</td>
+      <td>由非故障带电两相通过<strong>相间电容（静电耦合）</strong>与<strong>相间互感（电磁耦合）</strong>向已跳开故障相接地点继续供流，阻碍电弧熄灭，会<strong>延长单相重合闸动作时间</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://nanyiclassmate.github.io">Lambert</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/">https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://nanyiclassmate.github.io" target="_blank">埠渝</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/">电力系统继电保护</a><a class="post-meta__tags" href="/tags/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/">铁路知识</a><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a class="post-meta__tags" href="/tags/%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/">自动重合闸</a><a class="post-meta__tags" href="/tags/%E6%A3%80%E5%90%8C%E6%9C%9F/">检同期</a></div><div class="post-share"><div class="social-share" data-image="/images/relay-protection/ch05-01.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"><img class="cover" src="/images/relay-protection/ch04-02.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">电力系统继电保护笔记（四）：第四章 输电线路纵联保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 34～41 页（共 8 张原图），系统梳理 $110\text{ kV}$ 及以上高压电网输电线路纵联保护的通信通道与分类体系、闭锁式方向纵联保护（发信&#x2F;停信逻辑及非全相运行、双回线功率倒向、空载合闸电容电流三大误动原因与对策）、纵联电流差动保护与比率制动特性，以及纵联电流相位（相差高频）保护（间断角、误差闭锁角公式与极端工况下的相继动作），章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护（本文） 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、输电线路纵联保护的适用范围、构成与分类1. 为什么高压电网必须采用纵联保护？仅靠单端电气量测量的三段式电流&#x2F;距离保护无法实现“无延时（$0\text{ s}$）切除本线路 $100\%$ 全长故障”（其Ⅰ段只能保护全长的 $80\% \sim 85\%$，末端 $15\% \sim 20\%$ 故障必须靠带 $0.3 \sim 0.5\text{ s}$ 延时的Ⅱ段切除）。 ...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%85%AD%EF%BC%89%E7%94%B5%E5%8A%9B%E5%8F%98%E5%8E%8B%E5%99%A8%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（六）：第六章 电力变压器保护"><img class="cover" src="/images/relay-protection/ch06-02.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">电力系统继电保护笔记（六）：第六章 电力变压器保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 46～53 页（共 8 张原图），全面涵盖电力变压器的非电量主保护（轻&#x2F;重瓦斯保护）、电量主保护（纵联差动保护、$\text{Yd11}$ 相位补偿、四大不平衡电流成因与对策）、励磁涌流产生机理与三大鉴别方法（间断角 $&gt;65^\circ$、二次谐波制动 $15\%\sim 20\%$、速饱和变流器）、相间短路后备保护三级演进（过流 $\to$ 低电压过流 $\to$ 复合电压过流），以及接地与不接地分级绝缘变压器的零序&#x2F;放电间隙保护与自耦变压器零序电流提取铁律，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护（本文） 第八章：母线保护   一、变压器非电量主保护：瓦斯保护（气体保护）油浸式电力变压器在油箱与油枕（储油柜）之间的连接油管上串装有气体继电器（瓦斯继电器）（安装时油箱顶盖及连通管微向油枕方向倾斜抬高，便于故障分解气体沿管道上升进入气体继电器）。当油箱内部发生匝间短路、铁芯烧损、...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%83%EF%BC%89%E6%AF%8D%E7%BA%BF%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（七）：第八章 母线保护"><img class="cover" src="/images/relay-protection/ch08-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（七）：第八章 母线保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 54～55 页（共 2 张原图，收官篇），系统讲解变电站枢钮母线保护的两大技术路线——母线电流差动保护（完全差动整定、比率制动母差、区外严重短路导致故障支路 TA 深度饱和误动机理及高阻抗电压型母线保护解决方案）与比相式母线保护，并在文末附上母线保护全套对比归纳表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护（本文）   一、母线保护的分类与母线电流差动保护整定1. 母线保护的两大基本分类 母线电流差动保护（包括完全电流差动、比率制动式母线差动、高阻抗电压型母线差动等）； 比相式母线保护（仅比较母线各连接支路电流的相位）。  2. 母线完全电流差动保护的工作原理与整定计算将母线上连接的所有电源支路与负荷出线支路均装设同变比的电流互感器（TA），统一规定以各支路电流流入母线的方向为正方向（$+$）：  母线正常运行或母线区外故障时：根据 KCL，流入母线的电流之和恒等于流出母线的电流之和，差动电流为零（仅含微小不平衡电...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（二）：第二章 电网的电流保护"><img class="cover" src="/images/relay-protection/ch02-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（二）：第二章 电网的电流保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 3～18 页（共 15 张原图），系统推导电网三段式电流保护（电流速断、限时电流速断、定时限过电流）的定值计算与校验、两相&#x2F;三相星形接线与 $\text{Yd11}$ 变压器一侧两相短路电流分布、双侧电源方向性电流保护，以及大电流&#x2F;小电流接地系统零序保护与消弧线圈补偿方式，并在章末提供完整网格化对比总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护（本文） 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、运行方式与短路电流计算基础（“大三”与“小二”）1. 最大运行方式与最小运行方式 最大运行方式：在相同地点、发生相同类型的短路故障时，流过保护安装处的短路电流最大的系统运行方式（对应系统等效电源阻抗 $Z_{s\min}$ 最小，如双回线并列运行、全部机组投入）。 最小运行方式：在相同地点、发生相同类型的短路故障时，流过保护安装处的短路电流最小的系统运行方式（对应系统等效电源阻抗 $Z_{s\max}$ 最大，如单回线运行、部分机组停...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护"><img class="cover" src="/images/relay-protection/ch03-09.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（三）：第三章 电网的距离保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 19～33 页及阻抗圆特性专页（共 14 张原图），从交流阻抗与功率因数角基础出发，完整推导三段式距离保护定值整定、助增与外汲分支系数 $K_b$ 的影响、零序电流补偿系数 $K$ 与 $0^\circ$ 接线选相推导、方向圆&#x2F;全阻抗圆&#x2F;偏移圆方程、出口三相短路记忆电压比相推导、电力系统振荡闭锁以及单&#x2F;双电源下过渡电阻 $R_g$ 引起的拒动、超越与稳态超越，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护（本文） 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、交流电路的复阻抗、导纳与功率因数角基础1. 复阻抗与交流欧姆定律 阻抗和导纳可视为交流电路中的欧姆定律：$$U = I R \implies \dot{U} = \dot{I} \cdot Z, \qquad Z = R + jX$$ 三种基本元件的电压电流相量关系： 电阻 $R$：$\dot{U} = \dot{I} \cdot R$（$\dot...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"><img class="cover" src="/images/relay-protection/ch04-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（四）：第四章 输电线路纵联保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 34～41 页（共 8 张原图），系统梳理 $110\text{ kV}$ 及以上高压电网输电线路纵联保护的通信通道与分类体系、闭锁式方向纵联保护（发信&#x2F;停信逻辑及非全相运行、双回线功率倒向、空载合闸电容电流三大误动原因与对策）、纵联电流差动保护与比率制动特性，以及纵联电流相位（相差高频）保护（间断角、误差闭锁角公式与极端工况下的相继动作），章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护（本文） 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、输电线路纵联保护的适用范围、构成与分类1. 为什么高压电网必须采用纵联保护？仅靠单端电气量测量的三段式电流&#x2F;距离保护无法实现“无延时（$0\text{ s}$）切除本线路 $100\%$ 全长故障”（其Ⅰ段只能保护全长的 $80\% \sim 85\%$，末端 $15\% \sim 20\%$ 故障必须靠带 $0.3 \sim 0.5\text{ s}$ 延时的Ⅱ段切除）。 ...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论"><img class="cover" src="/images/relay-protection/ch01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（一）：第一章 绪论</div></div><div class="info-2"><div class="info-item-1"> 本系列整理自《电力系统继电保护》全套手写学习笔记（共 53 页原图），完整保留各章节原始推导步骤、整定公式与手绘电路&#x2F;相量图，并在每章末尾附上网格化对比总结表，便于变电运维与专业备考查阅。  📚 电力系统继电保护笔记系列导航 第一章：绪论（本文） 第二章：电网的电流保护（三段式电流保护、接线方式、方向保护与零序保护） 第三章：电网的距离保护（阻抗特性、定值整定、分支系数、记忆电压、振荡闭锁与过渡电阻） 第四章：输电线路纵联保护（闭锁式方向纵联、纵联电流差动与电流相位保护） 第五章：自动重合闸（检同期&#x2F;检无压、前加速&#x2F;后加速与单相重合闸潜供电流） 第六章：电力变压器保护（瓦斯保护、差动保护、励磁涌流、相间后备与零序保护） 第八章：母线保护（母线差动保护、高阻抗母线保护与比相式母线保护）   一、电力系统的运行状态、故障类型与继电保护基本概念1. 电力系统的三种运行状态 正常状态：电压、电流、频率均保持在合理允许范围内。 不正常状态：过负荷、过电压、过频率、低频率、系统振荡等。 故障状态：短路、断线。  2. 电力系统故障类型 单相接地短路（最常见，...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%85%AD%EF%BC%89%E7%94%B5%E5%8A%9B%E5%8F%98%E5%8E%8B%E5%99%A8%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（六）：第六章 电力变压器保护"><img class="cover" src="/images/relay-protection/ch06-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（六）：第六章 电力变压器保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 46～53 页（共 8 张原图），全面涵盖电力变压器的非电量主保护（轻&#x2F;重瓦斯保护）、电量主保护（纵联差动保护、$\text{Yd11}$ 相位补偿、四大不平衡电流成因与对策）、励磁涌流产生机理与三大鉴别方法（间断角 $&gt;65^\circ$、二次谐波制动 $15\%\sim 20\%$、速饱和变流器）、相间短路后备保护三级演进（过流 $\to$ 低电压过流 $\to$ 复合电压过流），以及接地与不接地分级绝缘变压器的零序&#x2F;放电间隙保护与自耦变压器零序电流提取铁律，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护（本文） 第八章：母线保护   一、变压器非电量主保护：瓦斯保护（气体保护）油浸式电力变压器在油箱与油枕（储油柜）之间的连接油管上串装有气体继电器（瓦斯继电器）（安装时油箱顶盖及连通管微向油枕方向倾斜抬高，便于故障分解气体沿管道上升进入气体继电器）。当油箱内部发生匝间短路、铁芯烧损、...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/mulu.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Lambert</div><div class="author-info-description">活着的痕迹</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>关注我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是我的博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%9A-%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"><span class="toc-number">1.</span> <span class="toc-text">📚 电力系统继电保护笔记系列导航</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%EF%BC%88ARC%EF%BC%89%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E3%80%81%E5%88%86%E7%B1%BB%E4%B8%8E%E5%8A%A8%E4%BD%9C%E8%A7%84%E5%88%99"><span class="toc-number"></span> <span class="toc-text">一、自动重合闸（ARC）的基本概念、分类与动作规则</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E9%87%87%E7%94%A8%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">1. 为什么要采用自动重合闸？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%E7%9A%84%E4%B8%89%E7%A7%8D%E5%88%86%E7%B1%BB"><span class="toc-number">2.</span> <span class="toc-text">2. 自动重合闸的三种分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%B8%80%E6%AC%A1%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%E7%9A%84%E5%8A%A8%E4%BD%9C%E4%B8%8E%E6%95%B4%E7%BB%84%E5%A4%8D%E5%BD%92%E6%B5%81%E7%A8%8B"><span class="toc-number">3.</span> <span class="toc-text">3. 一次自动重合闸的动作与整组复归流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%E7%BB%9D%E5%AF%B9%E4%B8%8D%E5%BA%94%E5%8A%A8%E4%BD%9C%EF%BC%88%E5%BF%85%E9%A1%BB%E9%97%AD%E9%94%81%EF%BC%89%E7%9A%84%E4%B8%89%E7%A7%8D%E6%A0%B8%E5%BF%83%E6%83%85%E5%86%B5"><span class="toc-number">4.</span> <span class="toc-text">4. 自动重合闸绝对不应动作（必须闭锁）的三种核心情况</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%8F%8C%E4%BE%A7%E7%94%B5%E6%BA%90%E7%BA%BF%E8%B7%AF%E7%9A%84%E4%B8%89%E7%9B%B8%E9%87%8D%E5%90%88%E9%97%B8%EF%BC%9A%E6%A3%80%E5%90%8C%E6%9C%9F%E4%B8%8E%E6%A3%80%E6%97%A0%E5%8E%8B"><span class="toc-number"></span> <span class="toc-text">二、双侧电源线路的三相重合闸：检同期与检无压</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%8F%8C%E4%BE%A7%E7%94%B5%E6%BA%90%E7%BA%BF%E8%B7%AF%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E6%A3%80%E9%AA%8C%E5%90%8C%E6%9C%9F%E6%9D%A1%E4%BB%B6%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">1. 双侧电源线路为什么必须检验同期条件？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E2%80%9C%E6%A3%80%E6%97%A0%E5%8E%8B-%E6%A3%80%E5%90%8C%E6%9C%9F%E2%80%9D%E5%8F%8C%E4%BE%A7%E9%87%8D%E5%90%88%E9%97%B8%E7%9A%84%E9%85%8D%E5%90%88%E6%96%B9%E5%BC%8F%E4%B8%8E%E4%B8%A4%E6%9D%A1%E9%93%81%E5%BE%8B"><span class="toc-number">2.</span> <span class="toc-text">2. “检无压 + 检同期”双侧重合闸的配合方式与两条铁律</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%E4%B8%8E%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%9A%84%E9%85%8D%E5%90%88%EF%BC%9A%E5%89%8D%E5%8A%A0%E9%80%9F%E4%B8%8E%E5%90%8E%E5%8A%A0%E9%80%9F"><span class="toc-number"></span> <span class="toc-text">三、自动重合闸与继电保护的配合：前加速与后加速</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%87%8D%E5%90%88%E9%97%B8%E5%89%8D%E5%8A%A0%E9%80%9F%E4%BF%9D%E6%8A%A4%E5%8A%A8%E4%BD%9C%EF%BC%88%E2%80%9C%E5%89%8D%E5%8A%A0%E9%80%9F%E2%80%9D%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">1. 重合闸前加速保护动作（“前加速”）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%87%8D%E5%90%88%E9%97%B8%E5%90%8E%E5%8A%A0%E9%80%9F%E4%BF%9D%E6%8A%A4%E5%8A%A8%E4%BD%9C%EF%BC%88%E2%80%9C%E5%90%8E%E5%8A%A0%E9%80%9F%E2%80%9D%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">2. 重合闸后加速保护动作（“后加速”）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%8D%95%E7%9B%B8%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%E7%9A%84%E6%95%85%E9%9A%9C%E9%80%89%E7%9B%B8%E4%B8%8E%E6%BD%9C%E4%BE%9B%E7%94%B5%E6%B5%81"><span class="toc-number"></span> <span class="toc-text">四、单相自动重合闸的故障选相与潜供电流</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%8D%95%E7%9B%B8%E9%87%8D%E5%90%88%E9%97%B8%E7%9A%84%E6%95%85%E9%9A%9C%E9%80%89%E7%9B%B8%E4%B8%8E%E9%9D%9E%E5%85%A8%E7%9B%B8%E8%BF%90%E8%A1%8C%E9%98%B2%E8%AF%AF%E5%8A%A8"><span class="toc-number">1.</span> <span class="toc-text">1. 单相重合闸的故障选相与非全相运行防误动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%B6%85%E9%AB%98%E5%8E%8B%E5%8D%95%E7%9B%B8%E9%87%8D%E5%90%88%E9%97%B8%E7%9A%84%E2%80%9C%E6%BD%9C%E4%BE%9B%E7%94%B5%E6%B5%81%E2%80%9D%E5%BD%A2%E6%88%90%E6%9C%BA%E7%90%86%E4%B8%8E%E5%BD%B1%E5%93%8D"><span class="toc-number">2.</span> <span class="toc-text">2. 超高压单相重合闸的“潜供电流”形成机理与影响</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%93%8C-%E6%9C%AC%E7%AB%A0%E6%80%BB%E7%BB%93%E5%BD%92%E7%BA%B3"><span class="toc-number"></span> <span class="toc-text">📌 本章总结归纳</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%87%8D%E5%90%88%E9%97%B8%E2%80%9C%E5%89%8D%E5%8A%A0%E9%80%9F%E2%80%9D%E4%B8%8E%E2%80%9C%E5%90%8E%E5%8A%A0%E9%80%9F%E2%80%9D%E5%85%A8%E6%96%B9%E4%BD%8D%E5%AF%B9%E6%AF%94%E8%A1%A8"><span class="toc-number">1.</span> <span class="toc-text">1. 重合闸“前加速”与“后加速”全方位对比表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8%E5%85%B3%E9%94%AE%E8%BF%90%E8%A1%8C%E9%97%AD%E9%94%81%E4%B8%8E%E9%85%8D%E5%90%88%E8%A6%81%E7%82%B9%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="toc-number">2.</span> <span class="toc-text">2. 自动重合闸关键运行闭锁与配合要点速查表</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论"><img src="/images/relay-protection/ch01-01.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（一）：第一章 绪论"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论">电力系统继电保护笔记（一）：第一章 绪论</a><time datetime="2026-12-11T17:07:00.000Z" title="发表于 2026-12-11 17:07:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（二）：第二章 电网的电流保护"><img src="/images/relay-protection/ch02-02.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（二）：第二章 电网的电流保护"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（二）：第二章 电网的电流保护">电力系统继电保护笔记（二）：第二章 电网的电流保护</a><time datetime="2026-12-11T17:06:00.000Z" title="发表于 2026-12-11 17:06:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护"><img src="/images/relay-protection/ch03-09.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（三）：第三章 电网的距离保护"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护">电力系统继电保护笔记（三）：第三章 电网的距离保护</a><time datetime="2026-12-11T17:05:00.000Z" title="发表于 2026-12-11 17:05:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"><img src="/images/relay-protection/ch04-02.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护">电力系统继电保护笔记（四）：第四章 输电线路纵联保护</a><time datetime="2026-12-11T17:04:00.000Z" title="发表于 2026-12-11 17:04:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/" title="电力系统继电保护笔记（五）：第五章 自动重合闸"><img src="/images/relay-protection/ch05-01.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（五）：第五章 自动重合闸"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/" title="电力系统继电保护笔记（五）：第五章 自动重合闸">电力系统继电保护笔记（五）：第五章 自动重合闸</a><time datetime="2026-12-11T17:03:00.000Z" title="发表于 2026-12-11 17:03:00">2026-12-11</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By Lambert</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.2/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/custom.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

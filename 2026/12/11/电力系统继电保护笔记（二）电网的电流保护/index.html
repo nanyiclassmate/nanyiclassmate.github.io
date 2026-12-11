@@ -1,0 +1,917 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>电力系统继电保护笔记（二）：第二章 电网的电流保护 | 埠渝</title><meta name="author" content="Lambert"><meta name="copyright" content="Lambert"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本章对应手写笔记第 3～18 页（共 15 张原图），系统推导电网三段式电流保护（电流速断、限时电流速断、定时限过电流）的定值计算与校验、两相&#x2F;三相星形接线与 $\text{Yd11}$ 变压器一侧两相短路电流分布、双侧电源方向性电流保护，以及大电流&#x2F;小电流接地系统零序保护与消弧线圈补偿方式，并在章末提供完整网格化对比总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪">
+<meta property="og:type" content="article">
+<meta property="og:title" content="电力系统继电保护笔记（二）：第二章 电网的电流保护">
+<meta property="og:url" content="https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/index.html">
+<meta property="og:site_name" content="埠渝">
+<meta property="og:description" content="本章对应手写笔记第 3～18 页（共 15 张原图），系统推导电网三段式电流保护（电流速断、限时电流速断、定时限过电流）的定值计算与校验、两相&#x2F;三相星形接线与 $\text{Yd11}$ 变压器一侧两相短路电流分布、双侧电源方向性电流保护，以及大电流&#x2F;小电流接地系统零序保护与消弧线圈补偿方式，并在章末提供完整网格化对比总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://nanyiclassmate.github.io/images/relay-protection/ch02-02.jpg">
+<meta property="article:published_time" content="2026-12-11T17:06:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T09:54:06.919Z">
+<meta property="article:author" content="Lambert">
+<meta property="article:tag" content="电力系统继电保护">
+<meta property="article:tag" content="铁路知识">
+<meta property="article:tag" content="学习笔记">
+<meta property="article:tag" content="电流保护">
+<meta property="article:tag" content="零序电流保护">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://nanyiclassmate.github.io/images/relay-protection/ch02-02.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "电力系统继电保护笔记（二）：第二章 电网的电流保护",
+  "url": "https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/",
+  "image": "https://nanyiclassmate.github.io/images/relay-protection/ch02-02.jpg",
+  "datePublished": "2026-12-11T17:06:00.000Z",
+  "dateModified": "2026-12-11T09:54:06.919Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lambert",
+      "url": "https://nanyiclassmate.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '电力系统继电保护笔记（二）：第二章 电网的电流保护',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/mulu.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/english/"><i class="fa-fw fas fa-language"></i><span> 英语学习</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-train"></i><span> 铁路知识</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/railway/"><span> 🚆 铁路知识总览</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E9%AB%98%E5%8E%8B%E7%94%B5%E5%B7%A5%E7%9F%A5%E8%AF%86/"><span> ⚡ 高压电工知识</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E5%8F%98%E7%94%B5%E5%80%BC%E7%8F%AD%E5%91%98%E5%AE%9A%E8%81%8C%E8%80%83%E8%AF%95/"><span> 🔌 变电值班员定职考试</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/"><span> 🛡️ 电力系统继电保护</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-pen"></i><span> 随笔</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2025/03/14/%E6%88%91%E4%BB%AC%E7%9A%84%E6%95%85%E4%BA%8B/"><span> 💑 我们的故事</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%97%A5%E8%AE%B0/"><span> 📝 日记频道</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%80%9D%E8%80%83/"><span> 🤔 思考感悟</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/travel/"><i class="fa-fw fas fa-plane"></i><span> 旅游打卡</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/code/"><i class="fa-fw fas fa-code"></i><span> Code学习</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/images/relay-protection/ch02-02.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/images/bu.jpg" alt="Logo"><span class="site-name">埠渝</span></a><a class="nav-page-title" href="/"><span class="site-name">电力系统继电保护笔记（二）：第二章 电网的电流保护</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/english/"><i class="fa-fw fas fa-language"></i><span> 英语学习</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-train"></i><span> 铁路知识</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/railway/"><span> 🚆 铁路知识总览</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E9%AB%98%E5%8E%8B%E7%94%B5%E5%B7%A5%E7%9F%A5%E8%AF%86/"><span> ⚡ 高压电工知识</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E5%8F%98%E7%94%B5%E5%80%BC%E7%8F%AD%E5%91%98%E5%AE%9A%E8%81%8C%E8%80%83%E8%AF%95/"><span> 🔌 变电值班员定职考试</span></a></li><li><a class="site-page child" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/"><span> 🛡️ 电力系统继电保护</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-pen"></i><span> 随笔</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2025/03/14/%E6%88%91%E4%BB%AC%E7%9A%84%E6%95%85%E4%BA%8B/"><span> 💑 我们的故事</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%97%A5%E8%AE%B0/"><span> 📝 日记频道</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/%E6%80%9D%E8%80%83/"><span> 🤔 思考感悟</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/travel/"><i class="fa-fw fas fa-plane"></i><span> 旅游打卡</span></a></div><div class="menus_item"><a class="site-page" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></div><div class="menus_item"><a class="site-page" href="/code/"><i class="fa-fw fas fa-code"></i><span> Code学习</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友情链接</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">电力系统继电保护笔记（二）：第二章 电网的电流保护</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-11T17:06:00.000Z" title="发表于 2026-12-11 17:06:00">2026-12-11</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-11T09:54:06.919Z" title="更新于 2026-12-11 09:54:06">2026-12-11</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/">铁路知识</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/">电力系统继电保护</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
+<p>本章对应手写笔记第 3～18 页（共 15 张原图），系统推导电网<strong>三段式电流保护</strong>（电流速断、限时电流速断、定时限过电流）的定值计算与校验、<strong>两相&#x2F;三相星形接线</strong>与 <strong>$\text{Yd11}$ 变压器一侧两相短路电流分布</strong>、<strong>双侧电源方向性电流保护</strong>，以及<strong>大电流&#x2F;小电流接地系统零序保护与消弧线圈补偿方式</strong>，并在章末提供完整网格化对比总结表。</p>
+</blockquote>
+<h3 id="📚-电力系统继电保护笔记系列导航"><a href="#📚-电力系统继电保护笔记系列导航" class="headerlink" title="📚 电力系统继电保护笔记系列导航"></a>📚 电力系统继电保护笔记系列导航</h3><ol>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/">第一章：绪论</a></li>
+<li><strong>第二章：电网的电流保护</strong>（本文）</li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/">第三章：电网的距离保护</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/">第四章：输电线路纵联保护</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/">第五章：自动重合闸</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%85%AD%EF%BC%89%E7%94%B5%E5%8A%9B%E5%8F%98%E5%8E%8B%E5%99%A8%E4%BF%9D%E6%8A%A4/">第六章：电力变压器保护</a></li>
+<li><a href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%83%EF%BC%89%E6%AF%8D%E7%BA%BF%E4%BF%9D%E6%8A%A4/">第八章：母线保护</a></li>
+</ol>
+<hr>
+<h2 id="一、运行方式与短路电流计算基础（“大三”与“小二”）"><a href="#一、运行方式与短路电流计算基础（“大三”与“小二”）" class="headerlink" title="一、运行方式与短路电流计算基础（“大三”与“小二”）"></a>一、运行方式与短路电流计算基础（“大三”与“小二”）</h2><h3 id="1-最大运行方式与最小运行方式"><a href="#1-最大运行方式与最小运行方式" class="headerlink" title="1. 最大运行方式与最小运行方式"></a>1. 最大运行方式与最小运行方式</h3><ol>
+<li><strong>最大运行方式</strong>：在相同地点、发生相同类型的短路故障时，流过保护安装处的短路电流<strong>最大</strong>的系统运行方式（对应系统等效电源阻抗 $Z_{s\min}$ 最小，如双回线并列运行、全部机组投入）。</li>
+<li><strong>最小运行方式</strong>：在相同地点、发生相同类型的短路故障时，流过保护安装处的短路电流<strong>最小</strong>的系统运行方式（对应系统等效电源阻抗 $Z_{s\max}$ 最大，如单回线运行、部分机组停运）。</li>
+</ol>
+<h3 id="2-短路电流计算公式"><a href="#2-短路电流计算公式" class="headerlink" title="2. 短路电流计算公式"></a>2. 短路电流计算公式</h3><p>对于单电源辐射形网络，设等效电源相电动势为 $E$（或 $E_\varphi$），电源至保护安装处的系统阻抗为 $Z_s$，保护安装处至短路点的线路阻抗为 $Z_k$，则短路电流为：</p>
+<p>$$I_k = \frac{E}{Z} = K_\varphi \cdot \frac{E}{Z_s + Z_k}$$</p>
+<p>其中短路类型系数 $K_\varphi$ 取值为：</p>
+<p>$$K_\varphi = \begin{cases} 1, &amp; \text{三相短路} \\[6pt] \dfrac{\sqrt{3}}{2}, &amp; \text{两相短路} \end{cases}$$</p>
+<h3 id="3-“大三”与“小二”"><a href="#3-“大三”与“小二”" class="headerlink" title="3. “大三”与“小二”"></a>3. “大三”与“小二”</h3><ol>
+<li><strong>“大三”（最大短路电流 $I_{k\max}$）</strong>：<strong>最大运行方式</strong>下发生<strong>三相短路</strong>时，短路电流最大，用于整定动作定值以防区外故障误动（保选择性&#x2F;可靠性）：<br>$$I_{k\max} = \frac{E_\varphi}{Z_{s\min} + Z_k} \cdot 1$$</li>
+<li><strong>“小二”（最小短路电流 $I_{k\min}$）</strong>：<strong>最小运行方式</strong>下发生<strong>两相短路</strong>时，短路电流最小，用于校验保护的最小保护范围或灵敏系数（保灵敏性）：<br>$$I_{k\min} = \frac{E_\varphi}{Z_{s\max} + Z_k} \cdot \frac{\sqrt{3}}{2}$$</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-01.jpg" alt="第二章电流保护基础" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 3 页）：最大/最小运行方式、短路电流计算与“大三”“小二”概念</figcaption>
+</figure>
+
+<hr>
+<h2 id="二、三段式电流保护总览与各段整定推导"><a href="#二、三段式电流保护总览与各段整定推导" class="headerlink" title="二、三段式电流保护总览与各段整定推导"></a>二、三段式电流保护总览与各段整定推导</h2><h3 id="1-三段式电流保护的整体构成"><a href="#1-三段式电流保护的整体构成" class="headerlink" title="1. 三段式电流保护的整体构成"></a>1. 三段式电流保护的整体构成</h3><ol>
+<li><strong>电流Ⅰ段（无时限电流速断保护）</strong>：无人为延时（$t^{\text{I}} = 0\text{ s}$），但不能保护线路全长（在最小运行方式两相短路下可能仅能保护本线路约 $15\% \sim 20\%$，最大运行方式下约 $50\% \sim 85\%$）。</li>
+<li><strong>电流Ⅱ段（限时电流速断保护）</strong>：带 $0.3\text{ s} \sim 0.5\text{ s}$ 短延时，<strong>保护本线路全长</strong>，并延伸至下一级线路首端的一部分（约 $10\%$ 左右，且不得超出下一级线路Ⅰ段保护范围）。</li>
+<li><strong>电流Ⅲ段（定时限过电流保护）</strong>：按阶梯时限配合（常见 $1.0\text{ s} \sim 1.5\text{ s}$ 等），保护本线路全长及相邻下一级乃至整个下级输电线路（作本线近后备及下级线路远后备）。</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-02.jpg" alt="第二章三段式电流保护总览" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 4 页）：短路电流“大三”“小二”公式及三段式电流保护范围与时限总览</figcaption>
+</figure>
+
+<h3 id="2-电流Ⅰ段：无时限电流速断保护"><a href="#2-电流Ⅰ段：无时限电流速断保护" class="headerlink" title="2. 电流Ⅰ段：无时限电流速断保护"></a>2. 电流Ⅰ段：无时限电流速断保护</h3><p>为了保证下级母线 $B$ 外侧发生故障时本级保护 $\boxed{2}$ 绝不越级误动，电流Ⅰ段按**躲开本线路末端（母线 $B$ 处）最大三相短路电流（“大三”）**整定：</p>
+<ol>
+<li><strong>线路末端“大三”短路电流</strong>：<br>$$I_{k\max} = \frac{E_\varphi}{Z_{s\min} + Z_k} \cdot 1$$</li>
+<li><strong>电流Ⅰ段整定定值与动作时限</strong>：<br>$$I_{\text{set}\cdot 2}^{\text{I}} = K_{\text{rel}} \cdot I_{k\max} \qquad (t^{\text{I}} = 0\text{ s})$$<ul>
+<li>$K_{\text{rel}}$：可靠系数，一般取 $1.2 \sim 1.3$；</li>
+<li>角标说明：上标 $\text{I}$ 指<strong>电流Ⅰ段</strong>，下标 $\text{set}\cdot 2$ 指 <strong>2 号保护装置整定值</strong>。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-03.jpg" alt="第二章电流速断保护" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 5 页）：电流Ⅰ段（电流速断保护）整定计算与角标说明</figcaption>
+</figure>
+
+<h3 id="3-电流Ⅱ段：限时电流速断保护"><a href="#3-电流Ⅱ段：限时电流速断保护" class="headerlink" title="3. 电流Ⅱ段：限时电流速断保护"></a>3. 电流Ⅱ段：限时电流速断保护</h3><h4 id="（1）保护范围与配合要求"><a href="#（1）保护范围与配合要求" class="headerlink" title="（1）保护范围与配合要求"></a>（1）保护范围与配合要求</h4><ol>
+<li>限时电流速断必须可靠保护<strong>本段线路全长</strong>，并延伸至下一级线路的一部分。</li>
+<li><strong>关键选择性约束</strong>：本级（保护 $\boxed{2}$）电流Ⅱ段的保护范围<strong>必须小于</strong>下一级线路（保护 $\boxed{1}$）电流Ⅰ段的保护范围，不得大于或等于。</li>
+</ol>
+<h4 id="（2）电流Ⅱ段定值计算"><a href="#（2）电流Ⅱ段定值计算" class="headerlink" title="（2）电流Ⅱ段定值计算"></a>（2）电流Ⅱ段定值计算</h4><p>为使保护范围不超过下级保护 $\boxed{1}$ 的Ⅰ段范围，保护 $\boxed{2}$ Ⅱ段动作电流必须高于保护 $\boxed{1}$ Ⅰ段动作电流：</p>
+<p>$$I_{\text{set}\cdot 2}^{\text{II}} &gt; I_{\text{set}\cdot 1}^{\text{I}}$$</p>
+<p>引入可靠系数 $K_{\text{rel}}^{\text{II}}$（一般取 $1.1 \sim 1.2$），得整定公式：</p>
+<p>$$I_{\text{set}\cdot 2}^{\text{II}} = K_{\text{rel}}^{\text{II}} \cdot I_{\text{set}\cdot 1}^{\text{I}} \qquad (t^{\text{II}} = 0.3\text{ s} \sim 0.5\text{ s})$$</p>
+<h4 id="（3）为什么电流Ⅱ段延时要设-$\Delta t = 0.3\text{ s} \sim 0.5\text{ s}$？"><a href="#（3）为什么电流Ⅱ段延时要设-$\Delta t = 0.3\text{ s} \sim 0.5\text{ s}$？" class="headerlink" title="（3）为什么电流Ⅱ段延时要设 $\Delta t = 0.3\text{ s} \sim 0.5\text{ s}$？"></a>（3）为什么电流Ⅱ段延时要设 $\Delta t = 0.3\text{ s} \sim 0.5\text{ s}$？</h4><p>当故障发生在下一级线路Ⅰ段保护范围内时，保护 $\boxed{2}$ 的Ⅱ段和保护 $\boxed{1}$ 的Ⅰ段都会启动，设置 $\Delta t$ 是为了等待下级断路器先切除故障：</p>
+<ol>
+<li>下级断路器的固有<strong>跳闸时间与灭弧时间</strong>；</li>
+<li>两侧<strong>时间继电器的动作误差</strong>；</li>
+<li>下级故障切除后，本级<strong>电流继电器的返回时间（惯性时间）</strong>；</li>
+<li>留有必要的<strong>安全时间裕度</strong>。</li>
+</ol>
+<h4 id="（4）电流Ⅱ段灵敏度校验"><a href="#（4）电流Ⅱ段灵敏度校验" class="headerlink" title="（4）电流Ⅱ段灵敏度校验"></a>（4）电流Ⅱ段灵敏度校验</h4><p>必须校验在本线路末端（母线 $B$ 处）发生**最小运行方式下的两相短路（“小二”）**时能否可靠动作：</p>
+<p>$$K_{\text{sen}} = \frac{I_{kB\min}}{I_{\text{set}\cdot 2}^{\text{II}}} = \frac{\dfrac{E}{Z_{AB\max}} \cdot \dfrac{\sqrt{3}}{2}}{I_{\text{set}\cdot 2}^{\text{II}}} &gt; 1.3 \sim 1.5$$</p>
+<h4 id="（5）为什么灵敏系数-$K_{\text{sen}}$-要大于-$1.3 \sim 1.5$？"><a href="#（5）为什么灵敏系数-$K_{\text{sen}}$-要大于-$1.3 \sim 1.5$？" class="headerlink" title="（5）为什么灵敏系数 $K_{\text{sen}}$ 要大于 $1.3 \sim 1.5$？"></a>（5）为什么灵敏系数 $K_{\text{sen}}$ 要大于 $1.3 \sim 1.5$？</h4><ol>
+<li>短路点可能存在<strong>过渡电阻</strong>（使实际短路电流减小）；</li>
+<li>系统参数与短路计算的<strong>计算误差</strong>；</li>
+<li>**电流互感器（TA）**的变比误差；</li>
+<li><strong>电流继电器</strong>本身的刻度与动作误差；</li>
+<li>留有一定的工程<strong>安全裕度</strong>。</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-04.jpg" alt="第二章限时电流速断保护" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 6 页）：电流Ⅱ段（限时电流速断）定值配合、时限裕度与灵敏系数校验</figcaption>
+</figure>
+
+<h3 id="4-电流Ⅲ段：定时限过电流保护"><a href="#4-电流Ⅲ段：定时限过电流保护" class="headerlink" title="4. 电流Ⅲ段：定时限过电流保护"></a>4. 电流Ⅲ段：定时限过电流保护</h3><h4 id="（1）电流Ⅲ段定值计算"><a href="#（1）电流Ⅲ段定值计算" class="headerlink" title="（1）电流Ⅲ段定值计算"></a>（1）电流Ⅲ段定值计算</h4><p>定时限过电流保护在正常最大负荷及外部故障切除后电动机自启动过程中<strong>必须可靠不动作，且外部故障切除后必须能可靠返回</strong>：</p>
+<p>$$I_{\text{set}\cdot 4}^{\text{III}} = \frac{K_{\text{rel}} \cdot K_{\text{ss}} \cdot I_{\max}}{K_{\text{re}}} \qquad (t^{\text{III}}\text{ 按阶梯原则配合，如 } 1.0\text{ s} \sim 1.5\text{ s})$$</p>
+<ul>
+<li>$K_{\text{rel}}$：可靠系数（一般取 $1.15 \sim 1.25$）；</li>
+<li>$I_{\max}$：线路最大负荷电流；</li>
+<li>$K_{\text{ss}}$：电动机自启动系数（大于 $1$）；</li>
+<li>$K_{\text{re}}$：电流继电器的<strong>返回系数</strong>（过量继电器 $K_{\text{re}} &lt; 1$，一般为 $0.85 \sim 0.95$）。</li>
+</ul>
+<h4 id="（2）电流继电器的继电特性（迟滞回环特性）"><a href="#（2）电流继电器的继电特性（迟滞回环特性）" class="headerlink" title="（2）电流继电器的继电特性（迟滞回环特性）"></a>（2）电流继电器的继电特性（迟滞回环特性）</h4><p>设电流继电器的动作电流为 $I_{\text{op}}$，返回电流为 $I_{\text{re}}$，外部故障切除后的最大自启动负荷电流为 $I_{\max}$，为保证外部故障切除后已启动的本级Ⅲ段继电器可靠返回，必须满足：</p>
+<p>$$I_{\max} &lt; I_{\text{re}} &lt; I_{\text{op}}, \qquad K_{\text{re}} = \frac{I_{\text{re}}}{I_{\text{op}}}$$</p>
+<h4 id="（3）电流Ⅲ段动作时限的阶梯原则计算"><a href="#（3）电流Ⅲ段动作时限的阶梯原则计算" class="headerlink" title="（3）电流Ⅲ段动作时限的阶梯原则计算"></a>（3）电流Ⅲ段动作时限的阶梯原则计算</h4><p>设单电源四级串联辐射网从负荷末端向电源侧依次装设保护 $\boxed{1} \leftarrow \boxed{2} \leftarrow \boxed{3} \leftarrow \boxed{4}$，级差 $\Delta t = 0.3\text{ s}$：</p>
+<ul>
+<li>末端保护 $\boxed{1}$：可直接快速动作（如 $0.3\text{ s}$ 或无下级配合无需设远后备延时）；</li>
+<li>保护 $\boxed{2}$：$t_2^{\text{III}} = 0.3 + 0.3 = 0.6\text{ s}$；</li>
+<li>保护 $\boxed{3}$：$t_3^{\text{III}} = 0.6 + 0.3 = 0.9\text{ s}$；</li>
+<li>电源侧保护 $\boxed{4}$：$t_4^{\text{III}} = 0.9 + 0.3 = 1.2\text{ s}$（<strong>越靠近电源侧，动作时限越长</strong>）。</li>
+</ul>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-05.jpg" alt="第二章定时限过电流保护" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 7 页）：电流Ⅲ段整定公式、继电器返回特性曲线与阶梯时限计算</figcaption>
+</figure>
+
+<hr>
+<h2 id="三、电流保护的接线方式与-$\text{Yd11}$-变压器一侧两相短路分析"><a href="#三、电流保护的接线方式与-$\text{Yd11}$-变压器一侧两相短路分析" class="headerlink" title="三、电流保护的接线方式与 $\text{Yd11}$ 变压器一侧两相短路分析"></a>三、电流保护的接线方式与 $\text{Yd11}$ 变压器一侧两相短路分析</h2><h3 id="1-电流保护的两种常用接线方式"><a href="#1-电流保护的两种常用接线方式" class="headerlink" title="1. 电流保护的两种常用接线方式"></a>1. 电流保护的两种常用接线方式</h3><p>$$\text{电流保护的接线方式} \begin{cases} \text{三相星形接线（完全星形接线）：装设 } A, B, C \text{ 三相 TA 与三个电流继电器 } \text{KA, KB, KC} \\ \text{两相星形接线（不完全星形接线）：约定俗成装设 } A, C \text{ 两相 TA 与两个继电器，省去 } B \text{ 相 TA} \end{cases}$$</p>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-06.jpg" alt="第二章电流保护的接线方式" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 9 页）：三相星形接线与两相星形接线原理图（两相星形约定无 B 相 TA）</figcaption>
+</figure>
+
+<h3 id="2-两相星形接线在两点接地短路时的动作性能（$\dfrac{2}{3}$-概率校验）"><a href="#2-两相星形接线在两点接地短路时的动作性能（$\dfrac{2}{3}$-概率校验）" class="headerlink" title="2. 两相星形接线在两点接地短路时的动作性能（$\dfrac{2}{3}$ 概率校验）"></a>2. 两相星形接线在两点接地短路时的动作性能（$\dfrac{2}{3}$ 概率校验）</h3><p>在小电流接地系统中，当不同地点发生<strong>异相两点接地短路</strong>时，为了尽量维持供电，希望只切除其中 $1$ 条故障线路（保留另 $1$ 条带单相接地的线路短时继续运行）。当所有线路均按标准采用 <strong>$A, C$ 两相星形接线</strong>时，共有 $6$ 种异相两点接地组合（$Ab, Ac, Ba, Bc, Ca, Cb$），<strong>有 $\dfrac{4}{6} = \dfrac{2}{3}$ 的概率只切除 $1$ 条线路</strong>：</p>
+<ol>
+<li><strong>串联线路异相两点接地</strong>（上级保护 $\boxed{1}$ 出口与下级保护 $\boxed{2}$ 线路各有一相接地）：<ul>
+<li>当发生 <strong>$Ab$ 或 $Cb$</strong> 两点接地时：下级保护 $\boxed{2}$ 因故障在未装 TA 的 $b$ 相而<strong>拒动</strong>，只能由上级保护 $\boxed{1}$ 动作跳闸，<strong>会扩大停电范围</strong>（占 $\dfrac{2}{6} = \dfrac{1}{3}$）；</li>
+<li>当发生 <strong>$Ac, Ba, Bc, Ca$</strong> 两点接地时：下级保护 $\boxed{2}$ 装有 $a$ 或 $c$ 相 TA 能正常动作切除下级故障点，<strong>不会扩大停电范围</strong>（占 $\dfrac{4}{6} = \dfrac{2}{3}$）。</li>
+</ul>
+</li>
+<li><strong>并联双回线异相两点接地</strong>（上回线保护 $\boxed{1}$ 与下回线保护 $\boxed{2}$ 各有一相接地）：<ul>
+<li>当发生 <strong>$Ac$ 或 $Ca$</strong> 两点接地时：$\boxed{1}$ 与 $\boxed{2}$ 的故障相均装有 TA，导致 <strong>$\boxed{1}$ 和 $\boxed{2}$ 同时跳闸</strong>（切除两条线路，占 $\dfrac{2}{6} = \dfrac{1}{3}$）；</li>
+<li>当发生 <strong>$Ab, Ba, Bc, Cb$</strong> 两点接地时：必有一回线故障在 $B(b)$ 相不跳闸，另一回线故障在 $A(a)$ 或 $C(c)$ 相跳闸，<strong>不会同时跳开两条线路</strong>（仅切除 $1$ 条线路，占 $\dfrac{4}{6} = \dfrac{2}{3}$）。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-07.jpg" alt="第二章两相星形接线两点接地分析" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 10 页）：两相星形接线在串联/并联线路异相两点接地短路时的动作概率分析</figcaption>
+</figure>
+
+<h3 id="3-$\text{Yd11}$-变压器三角形（$\Delta$）侧发生两相短路时的电流分布推导"><a href="#3-$\text{Yd11}$-变压器三角形（$\Delta$）侧发生两相短路时的电流分布推导" class="headerlink" title="3. $\text{Yd11}$ 变压器三角形（$\Delta$）侧发生两相短路时的电流分布推导"></a>3. $\text{Yd11}$ 变压器三角形（$\Delta$）侧发生两相短路时的电流分布推导</h3><p>设变压器高压侧为星形（$\text{Y}$）侧，线电流为 $\dot{I}_A^{\text{Y}}, \dot{I}_B^{\text{Y}}, \dot{I}_C^{\text{Y}}$；低压侧为三角形（$\Delta$）侧，绕组内部相电流为 $\dot{I}_a, \dot{I}_b, \dot{I}_c$，出线电流为 $\dot{I}_A^\Delta, \dot{I}_B^\Delta, \dot{I}_C^\Delta$（设变比为 $1:1$ 标幺值分析）。</p>
+<p>当<strong>三角形侧 $A, B$ 两相间发生短路</strong>时：</p>
+<ol>
+<li>边界条件：$\dot{I}_A^\Delta = -\dot{I}_B^\Delta$，$\dot{I}_C^\Delta = 0$。</li>
+<li>按 $\text{Yd11}$ 三角形节点列基尔霍夫电流定律（KCL）：<ul>
+<li>$C$ 节点：$\dot{I}_c - \dot{I}_a = \dot{I}_C^\Delta = 0 \implies \dot{I}_c = \dot{I}_a$；</li>
+<li>$B$ 节点：$\dot{I}_b - \dot{I}_c = \dot{I}_B^\Delta = -\dot{I}_A^\Delta$。</li>
+</ul>
+</li>
+<li>两相相间短路无零序电流，故三角形绕组内三相电流之和为零：<br>$$\dot{I}_a + \dot{I}_b + \dot{I}_c = 0$$</li>
+<li><strong>联立方程求解</strong>：<br>$$\begin{cases} \text{① } \dot{I}_A^\Delta = -\dot{I}_B^\Delta,\quad \dot{I}_C^\Delta = 0 \\ \text{② } \dot{I}_c - \dot{I}_a = 0 \\ \text{③ } \dot{I}_b - \dot{I}_c = \dot{I}_B^\Delta \\ \text{④ } \dot{I}_a + \dot{I}_b + \dot{I}_c = 0 \end{cases}$$<br>将 $\dot{I}_a = \dot{I}_c$ 代入④得：<br>$$\dot{I}_b = -2\dot{I}_c = -2\dot{I}_a$$<br>再代入③得：<br>$$-2\dot{I}_c - \dot{I}_c = \dot{I}_B^\Delta \implies \dot{I}_c = -\frac{1}{3}\dot{I}_B^\Delta$$<br>因此三角形绕组内部三相电流（对应映射至星形高压侧三相线电流）分别为：<br>$$\begin{cases} \dot{I}_a = -\dfrac{1}{3}\dot{I}_B^\Delta \\[6pt] \dot{I}_b = \dfrac{2}{3}\dot{I}_B^\Delta \\[6pt] \dot{I}_c = -\dfrac{1}{3}\dot{I}_B^\Delta \end{cases}$$<br><strong>关键工程结论</strong>：当 $\text{Yd11}$ 变压器低压 $\Delta$ 侧发生两相短路时，高压 $\text{Y}$ 侧三相电流呈 <strong>$1 : 2 : 1$ 分布</strong>（其中 $B$ 相最大，为其余两相的 $2$ 倍）！若高压侧采用<strong>两相星形接线（无 $B$ 相 TA）</strong>，则继电器只能感受到 $\dfrac{1}{3}$ 分量而少感受到最大的 $B$ 相 $2$ 倍电流，<strong>保护灵敏度将降低一半</strong>！因此变压器高压侧过流保护若采用两相星形接线需改为两相三继电器接线或直接采用三相星形接线。</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-08.jpg" alt="Yd11变压器三角形侧两相短路推导" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 11 页）：Yd11 变压器三角形侧 AB 两相短路时绕组及星形侧电流推导</figcaption>
+</figure>
+
+<h3 id="4-$\text{Yd11}$-变压器星形（$\text{Y}$）侧发生两相短路时的电流分布推导"><a href="#4-$\text{Yd11}$-变压器星形（$\text{Y}$）侧发生两相短路时的电流分布推导" class="headerlink" title="4. $\text{Yd11}$ 变压器星形（$\text{Y}$）侧发生两相短路时的电流分布推导"></a>4. $\text{Yd11}$ 变压器星形（$\text{Y}$）侧发生两相短路时的电流分布推导</h3><p>当<strong>星形侧 $B, C$ 两相间发生短路</strong>时：</p>
+<ol>
+<li>星形侧线电流边界条件：<br>$$\dot{I}_A^{\text{Y}} = 0, \qquad \dot{I}_B^{\text{Y}} = -\dot{I}_C^{\text{Y}}$$</li>
+<li>感应到三角形侧内部绕组相电流对应为：<br>$$\dot{I}_a = 0, \qquad \dot{I}_b = -\dot{I}_c$$</li>
+<li>对三角形侧三个出线节点分别应用 KCL：<ul>
+<li>$\dot{I}_A^\Delta = \dot{I}_a - \dot{I}_b = 0 - \dot{I}_b = -\dot{I}_b$；</li>
+<li>$\dot{I}_B^\Delta = \dot{I}_b - \dot{I}_c = \dot{I}_b - (-\dot{I}_b) = 2\dot{I}_b$；</li>
+<li>$\dot{I}_C^\Delta = \dot{I}_c - \dot{I}_a = -\dot{I}_b - 0 = -\dot{I}_b$。</li>
+</ul>
+</li>
+<li>整理得三角形侧三相出线电流：<br>$$\begin{cases} \dot{I}_A^\Delta = -\dot{I}_b \\[4pt] \dot{I}_B^\Delta = 2\dot{I}_b \\[4pt] \dot{I}_C^\Delta = -\dot{I}_b \end{cases}$$<br>同样呈现出 <strong>$1 : 2 : 1$</strong> 的不对称电流分布特征。</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-09.jpg" alt="Yd11变压器星形侧两相短路推导" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 12 页）：Yd11 变压器星形侧 BC 两相短路时三角形侧出线电流推导</figcaption>
+</figure>
+
+<hr>
+<h2 id="四、双侧电源网络的方向性电流保护"><a href="#四、双侧电源网络的方向性电流保护" class="headerlink" title="四、双侧电源网络的方向性电流保护"></a>四、双侧电源网络的方向性电流保护</h2><p>在双侧电源（或环形）网络中，故障点位于保护背侧（反方向）时的短路电流可能大于正方向故障时的短路电流，单纯靠电流大小和时限已无法保证选择性，需加装<strong>功率方向元件</strong>。</p>
+<ol>
+<li><strong>正方向规定</strong>：规定功率从<strong>母线指向被保护线路</strong>为正方向。只有在测量电流达到动作定值<strong>且</strong>功率方向判为正方向时，保护才动作于跳闸。</li>
+<li><strong>方向性电流保护的特点与局限</strong>：<ul>
+<li>① <strong>存在近处三相短路“电压死区”</strong>：当保护出口（母线附近）发生金属性三相短路时，母线残压 $\dot{U}_m \approx 0$，功率方向继电器因失去参考极化电压而拒动（即使采用 $90^\circ$ 接线能消除两相短路死区，三相出口金属性短路死区仍需靠记忆回路等措施消除）。</li>
+<li>② <strong>原则上“能不用方向元件就不用”</strong>：若某处正向动作定值本身已能躲开反向最大短路电流，或时限已高于同向相邻保护，则不装方向元件，以简化回路、提高可靠性。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-10.jpg" alt="第二章方向性电流保护" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 13 页）：双侧电源网络双向短路电流曲线及方向性电流保护特点</figcaption>
+</figure>
+
+<hr>
+<h2 id="五、中性点直接接地（大电流接地）系统的零序电流保护"><a href="#五、中性点直接接地（大电流接地）系统的零序电流保护" class="headerlink" title="五、中性点直接接地（大电流接地）系统的零序电流保护"></a>五、中性点直接接地（大电流接地）系统的零序电流保护</h2><h3 id="1-大电流接地系统的零序分量分布规律"><a href="#1-大电流接地系统的零序分量分布规律" class="headerlink" title="1. 大电流接地系统的零序分量分布规律"></a>1. 大电流接地系统的零序分量分布规律</h3><ol>
+<li><strong>系统特征</strong>：$110\text{ kV}$ 及以上电网通常采用<strong>中性点直接接地</strong>运行方式（大电流接地系统），单相接地即构成单相短路，接地短路电流很大。</li>
+<li><strong>零序电压与零序电流定义</strong>：<br>$$\begin{cases} 3\dot{U}_0 = \dot{U}_A + \dot{U}_B + \dot{U}_C \\[6pt] 3\dot{I}_0 = \dot{I}_A + \dot{I}_B + \dot{I}_C \end{cases}$$</li>
+<li><strong>产生条件</strong>：<strong>只有发生接地故障（单相接地短路、两相接地短路）时</strong>才会产生稳态零序电压和零序电流；正常运行、三相短路、纯两相相间短路以及系统对称振荡时均无零序分量。</li>
+<li><strong>零序电压分布规律</strong>：零序等值网络可等效为在<strong>故障点 $k$ 处施加一个零序电压源 $\dot{U}_{k0}$</strong>：<ul>
+<li><strong>故障点 $k$ 处的零序电压 $U_0$ 最高</strong>；</li>
+<li>顺着零序电流流向，沿线路向两侧<strong>已接地变压器中性点</strong>方向线性降低，至变压器接地中性点处零序电压降为 $0$（保护安装处测得的零序电压等于该母线至变压器接地中性点之间的零序阻抗压降）。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-11.jpg" alt="第二章中性点直接接地系统零序网络与电压分布" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 14 页）：大电流接地系统一次图、零序等值网络图与零序电压三角形分布图</figcaption>
+</figure>
+
+<h3 id="2-如何提取零序电压-$3\dot{U}_0$-与零序电流-$3\dot{I}_0$"><a href="#2-如何提取零序电压-$3\dot{U}_0$-与零序电流-$3\dot{I}_0$" class="headerlink" title="2. 如何提取零序电压 $3\dot{U}_0$ 与零序电流 $3\dot{I}_0$"></a>2. 如何提取零序电压 $3\dot{U}_0$ 与零序电流 $3\dot{I}_0$</h3><ol>
+<li><strong>提取零序电压 $3\dot{U}_0$ —— 电压互感器（TV）辅助二次绕组开口三角形接线（串联）</strong>：<ul>
+<li>三相五柱式或三台单相式 TV 一次绕组星形接地，辅助二次绕组三相首尾顺次<strong>串联</strong>接成<strong>开口三角形</strong>；</li>
+<li>开口两端输出电压恰好为三相相电压之和：$\dot{U}_{\Delta} = \dot{U}_a + \dot{U}_b + \dot{U}_c = 3\dot{U}_0$。</li>
+</ul>
+</li>
+<li><strong>提取零序电流 $3\dot{I}_0$ —— 零序电流滤过器（三相 TA 并联）或零序电流互感器</strong>：<ul>
+<li>将 $A, B, C$ 三相电流互感器（TA）二次绕组同极性端<strong>并联</strong>后接入零序电流继电器，流入继电器的电流即为三相电流相量和：$\dot{I}_r = \dot{I}_a + \dot{I}_b + \dot{I}_c = 3\dot{I}_0$（或采用电缆穿过同一铁芯的专用零序 TA）。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-12.jpg" alt="第二章如何提取零序电压与零序电流" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 15 页）：TV 开口三角形串联提取 3U0 与三相 TA 并联提取 3I0 接线图</figcaption>
+</figure>
+
+<h3 id="3-三段式（及方向性）零序电流保护的整定与评价"><a href="#3-三段式（及方向性）零序电流保护的整定与评价" class="headerlink" title="3. 三段式（及方向性）零序电流保护的整定与评价"></a>3. 三段式（及方向性）零序电流保护的整定与评价</h3><h4 id="（1）零序电流Ⅰ段（零序电流速断）整定三原则（取大值）"><a href="#（1）零序电流Ⅰ段（零序电流速断）整定三原则（取大值）" class="headerlink" title="（1）零序电流Ⅰ段（零序电流速断）整定三原则（取大值）"></a>（1）零序电流Ⅰ段（零序电流速断）整定三原则（取大值）</h4><ol>
+<li>按躲开<strong>下级线路出口处</strong>发生单相或两相接地短路时可能出现的最大零序电流整定（乘可靠系数）；</li>
+<li>按躲开<strong>断路器三相触头不同期合闸</strong>时出现的最大暂态零序电流整定（乘可靠系数）；</li>
+<li>当线路采用<strong>单相自动重合闸</strong>时，若零序Ⅰ段在非全相期间不退出，还需按躲开<strong>非全相运行状态下又发生系统振荡</strong>时出现的最大零序电流整定（通常设两个定值：全相运行的灵敏Ⅰ段与非全相运行的不灵敏Ⅰ段）。</li>
+</ol>
+<h4 id="（2）零序电流Ⅱ段（零序限时电流速断）"><a href="#（2）零序电流Ⅱ段（零序限时电流速断）" class="headerlink" title="（2）零序电流Ⅱ段（零序限时电流速断）"></a>（2）零序电流Ⅱ段（零序限时电流速断）</h4><p>启动电流与<strong>下级线路零序Ⅰ段保护范围末端</strong>相配合（考虑分支系数），动作时限比下级零序Ⅰ段高出一个级差 $\Delta t$。</p>
+<h4 id="（3）零序电流Ⅲ段（零序过电流保护）"><a href="#（3）零序电流Ⅲ段（零序过电流保护）" class="headerlink" title="（3）零序电流Ⅲ段（零序过电流保护）"></a>（3）零序电流Ⅲ段（零序过电流保护）</h4><p>按躲开在<strong>下级线路出口处发生三相（相间）短路</strong>时，因三相 TA 特性不一致所产生的<strong>最大零序不平衡电流</strong>整定（引入可靠系数），因此定值很小、灵敏度极高！</p>
+<h4 id="（4）方向性零序电流保护"><a href="#（4）方向性零序电流保护" class="headerlink" title="（4）方向性零序电流保护"></a>（4）方向性零序电流保护</h4><ol>
+<li>应用于<strong>双侧电源或多侧电源</strong>的大电流接地电网；</li>
+<li><strong>核心优势——不存在电压死区</strong>：因为保护出口发生单相或两相接地短路时，故障点恰在母线出口，而<strong>故障点处的零序电压 $3U_0$ 恰为全网最大值</strong>（与相间短路出口残压为 $0$ 恰好相反！），故零序功率方向元件永远不会因出口故障失去电压。</li>
+</ol>
+<h4 id="（5）零序电流保护的优缺点评价"><a href="#（5）零序电流保护的优缺点评价" class="headerlink" title="（5）零序电流保护的优缺点评价"></a>（5）零序电流保护的优缺点评价</h4><ul>
+<li><strong>优点</strong>：<ol>
+<li><strong>灵敏度极高</strong>（零序Ⅲ段只需躲相间短路不平衡电流，无需躲大负荷电流）；</li>
+<li><strong>受系统运行方式变化影响小</strong>（发电机开停机主要改变正、负序阻抗，而零序网络取决于接地变压器台数，相对固定）；</li>
+<li><strong>不受系统对称不正常运行状态（过负荷、系统全相振荡）的影响</strong>；</li>
+<li><strong>方向性零序保护无电压死区</strong>。</li>
+</ol>
+</li>
+<li><strong>不足</strong>：<ol>
+<li>对运行方式及变压器中性点接地数目变化极大的电网，零序保护范围仍会有较大波动；</li>
+<li>单相重合闸的非全相运行期间会产生很大零序电流，影响零序保护整定；</li>
+<li>采用<strong>自耦变压器</strong>连接两个不同电压等级电网时，电气与磁路直接连通，任一侧接地短路都会在另一侧电网产生零序电流，使整定配合复杂化。</li>
+</ol>
+</li>
+</ul>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-13.jpg" alt="第二章零序电流保护整定与评价" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 16 页）：三段式零序电流保护整定原则、零序方向保护与优缺点评价</figcaption>
+</figure>
+
+<hr>
+<h2 id="六、中性点非直接接地（小电流接地）系统与消弧线圈补偿"><a href="#六、中性点非直接接地（小电流接地）系统与消弧线圈补偿" class="headerlink" title="六、中性点非直接接地（小电流接地）系统与消弧线圈补偿"></a>六、中性点非直接接地（小电流接地）系统与消弧线圈补偿</h2><h3 id="1-小电流接地系统的分类与单相接地特征"><a href="#1-小电流接地系统的分类与单相接地特征" class="headerlink" title="1. 小电流接地系统的分类与单相接地特征"></a>1. 小电流接地系统的分类与单相接地特征</h3><ol>
+<li><strong>小电流接地系统包含三种中性点方式</strong>：<br>$$\text{小电流接地系统} \begin{cases} 1.\ \text{中性点不接地系统} \\ 2.\ \text{中性点经消弧线圈接地系统} \\ 3.\ \text{中性点经高阻（电阻）接地系统} \end{cases}$$</li>
+<li><strong>中性点不接地系统发生单相接地（设 $C$ 相接地）时的电压变化</strong>：<ul>
+<li>故障相（$C$ 相）对地电压降为 $0$；</li>
+<li><strong>中性点 $N$ 对地电压上升为相电压</strong>（$\dot{U}_N = -\dot{E}_C$）；</li>
+<li><strong>非故障相（$A, B$ 相）对地电压升高为线电压</strong>（幅值升高为正常相电压的 $\sqrt{3}$ 倍），而三相线电压仍保持对称，故规程允许带单相接地故障继续运行 $1 \sim 2\text{ h}$。</li>
+</ul>
+</li>
+<li><strong>中性点不接地系统单相接地时的电容电流分布规律</strong>：<ul>
+<li>① <strong>非故障线路（元件）</strong>：流过始端的零序电容电流等于<strong>本线路自身</strong>的对地电容电流，方向由<strong>母线指向线路</strong>（容性无功功率方向）；</li>
+<li>② <strong>故障线路</strong>：流过始端的零序电容电流等于<strong>全系统所有非故障元件对地电容电流之和</strong>，方向由<strong>线路指向母线</strong>（与非故障线路方向相反，且幅值最大）；</li>
+<li>③ <strong>故障点处</strong>：流过接地点的总接地电流等于<strong>全系统（包括故障线路本身在内）所有元件对地电容电流之和</strong>。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-14.jpg" alt="第二章中性点非直接接地系统单相接地相量图与电容电流分布" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 17 页）：小电流接地系统单相接地电压相量演变与电容电流分布规律</figcaption>
+</figure>
+
+<h3 id="2-消弧线圈的三种补偿方式"><a href="#2-消弧线圈的三种补偿方式" class="headerlink" title="2. 消弧线圈的三种补偿方式"></a>2. 消弧线圈的三种补偿方式</h3><p>当小电流接地电网单相接地电容电流过大（如 $35\text{ kV}$ 系统 $&gt;10\text{ A}$，$10\text{ kV}$ 系统 $&gt;20\sim 30\text{ A}$）导致电弧不能自行熄灭时，需在变压器中性点装设<strong>消弧线圈（电感 $L$）</strong>，利用感性电流抵消接地点的容性电流：</p>
+<ol>
+<li><strong>完全补偿（$\omega L = \dfrac{1}{\omega C}$，即 $I_L = I_C$）</strong>：<ul>
+<li><strong>严禁采用</strong>！正常运行时三相微小不对称电压会直接激发零序回路发生<strong>串联谐振</strong>，在消弧线圈及中性点上产生危险的<strong>谐振过电压</strong>。</li>
+</ul>
+</li>
+<li><strong>欠补偿（$\omega L &gt; \dfrac{1}{\omega C}$，即感抗大、电感电流小 $I_L &lt; I_C$）</strong>：<ul>
+<li><strong>一般不采用</strong>！当电网因故障跳开某条线路或拉路操作使系统总对地电容 $C$ 减小时，$\dfrac{1}{\omega C}$ 增大，极易使系统恰好落入 $\omega L = \dfrac{1}{\omega C}$ 的<strong>串联谐振</strong>状态。</li>
+</ul>
+</li>
+<li><strong>过补偿（$\omega L &lt; \dfrac{1}{\omega C}$，即感抗小、电感电流略大于电容电流 $I_L &gt; I_C$）</strong>：<ul>
+<li><strong>实际工程唯一普遍采用的方式</strong>！即使切除部分线路导致 $C$ 减小，$\dfrac{1}{\omega C}$ 只会更大，永远远离谐振点；</li>
+<li><strong>对继电保护的影响</strong>：过补偿使得故障线路流过的残余基波零序电流也变成感性，导致故障线路与非故障线路的<strong>基波零序电流方向相同、幅值差异变小</strong>，不能再用常规基波零序过流&#x2F;零序方向选线，增加了小电流接地选线保护的难度（需利用五次谐波、暂态分量或有功分量选线）。</li>
+</ul>
+</li>
+</ol>
+<figure class="note-card">
+  <img src="/images/relay-protection/ch02-15.jpg" alt="第二章消弧线圈的补偿方式" loading="lazy">
+  <figcaption>📝 手写笔记原图（第 18 页）：消弧线圈等效电路及完全补偿、欠补偿、过补偿对比</figcaption>
+</figure>
+
+<hr>
+<h2 id="📌-本章总结归纳"><a href="#📌-本章总结归纳" class="headerlink" title="📌 本章总结归纳"></a>📌 本章总结归纳</h2><h3 id="1-电网三段式相间电流保护整定与配合总表"><a href="#1-电网三段式相间电流保护整定与配合总表" class="headerlink" title="1. 电网三段式相间电流保护整定与配合总表"></a>1. 电网三段式相间电流保护整定与配合总表</h3><div class="table-wrap">
+<table class="exam-table">
+  <thead>
+    <tr>
+      <th style="width:14%">保护分段</th>
+      <th style="width:28%">整定计算公式</th>
+      <th style="width:16%">典型时限</th>
+      <th style="width:20%">保护范围</th>
+      <th style="width:22%">灵敏度校验与核心要点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-proj">电流Ⅰ段<br>（无时限电流速断）</td>
+      <td>$I_{\text{set}\cdot 2}^{\text{I}} = K_{\text{rel}} \cdot I_{kB\max}$<br>（$K_{\text{rel}} = 1.2 \sim 1.3$，躲本线末端“大三”）</td>
+      <td class="col-score">$0\text{ s}$（瞬时）</td>
+      <td>本线路一部分（小方式下 $\ge 15\% \sim 20\%$），不能保护全长</td>
+      <td>靠<strong>动作电流大小</strong>保证选择性，受运行方式影响大</td>
+    </tr>
+    <tr>
+      <td class="col-proj">电流Ⅱ段<br>（限时电流速断）</td>
+      <td>$I_{\text{set}\cdot 2}^{\text{II}} = K_{\text{rel}}^{\text{II}} \cdot I_{\text{set}\cdot 1}^{\text{I}}$<br>（$K_{\text{rel}}^{\text{II}} = 1.1 \sim 1.2$，与下级Ⅰ段配合）</td>
+      <td class="col-score">$0.3 \sim 0.5\text{ s}$</td>
+      <td><strong>本线路全长</strong> + 下级线路首端一部分（小于下级Ⅰ段）</td>
+      <td>本线末端“小二”校验：$K_{\text{sen}} = \dfrac{I_{kB\min}}{I_{\text{set}\cdot 2}^{\text{II}}} &gt; 1.3 \sim 1.5$</td>
+    </tr>
+    <tr>
+      <td class="col-proj">电流Ⅲ段<br>（定时限过电流）</td>
+      <td>$I_{\text{set}}^{\text{III}} = \dfrac{K_{\text{rel}} \cdot K_{\text{ss}} \cdot I_{\max}}{K_{\text{re}}}$<br>（躲自启动最大负荷并可靠返回）</td>
+      <td class="col-score">阶梯原则<br>（级差 $\Delta t$，越近电源越长）</td>
+      <td>本线路全长（近后备）+ 相邻下级线路全长（远后备）</td>
+      <td>既校验近后备（本线末端“小二” $\ge 1.3 \sim 1.5$），又校验远后备（下级末端“小二” $\ge 1.2$）</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="2-大电流接地系统与小电流接地系统接地故障及保护对比表"><a href="#2-大电流接地系统与小电流接地系统接地故障及保护对比表" class="headerlink" title="2. 大电流接地系统与小电流接地系统接地故障及保护对比表"></a>2. 大电流接地系统与小电流接地系统接地故障及保护对比表</h3><div class="table-wrap">
+<table class="exam-table">
+  <thead>
+    <tr>
+      <th style="width:18%">对比项目</th>
+      <th style="width:41%">大电流接地系统（中性点直接接地）</th>
+      <th style="width:41%">小电流接地系统（不接地 / 经消弧线圈接地）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-proj">单相接地电流性质</td>
+      <td>构成单相接地短路回路，接地短路电流很大</td>
+      <td>仅流过对地电容电流（或消弧线圈补偿后的残流），电流很小</td>
+    </tr>
+    <tr>
+      <td class="col-proj">电压分布特征</td>
+      <td><strong>故障点处零序电压 $U_0$ 最大</strong>，向变压器接地中性点处线性降为 $0$</td>
+      <td>故障相电压降为 $0$，中性点电压升为相电压，<strong>非故障相电压升为线电压</strong>（$\sqrt{3}$ 倍）</td>
+    </tr>
+    <tr>
+      <td class="col-proj">保护动作要求</td>
+      <td>配置<strong>三段式（方向）零序电流保护</strong>，立即跳闸切除故障</td>
+      <td>线电压仍对称，一般发接地告警信号（允许带故障运行 $1 \sim 2\text{ h}$ 查找故障）</td>
+    </tr>
+    <tr>
+      <td class="col-proj">零序提取与死区</td>
+      <td>$3\dot{U}_0$ 由 TV <strong>开口三角形（串联）</strong>提取；$3\dot{I}_0$ 由三相 TA <strong>并联</strong>提取；<strong>零序方向保护无电压死区</strong></td>
+      <td>消弧线圈必须采用<strong>过补偿</strong>（$\omega L &lt; \dfrac{1}{\omega C}$），严禁完全补偿与欠补偿以防串联谐振过电压</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://nanyiclassmate.github.io">Lambert</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/">https://nanyiclassmate.github.io/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://nanyiclassmate.github.io" target="_blank">埠渝</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4/">电力系统继电保护</a><a class="post-meta__tags" href="/tags/%E9%93%81%E8%B7%AF%E7%9F%A5%E8%AF%86/">铁路知识</a><a class="post-meta__tags" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a class="post-meta__tags" href="/tags/%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/">电流保护</a><a class="post-meta__tags" href="/tags/%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/">零序电流保护</a></div><div class="post-share"><div class="social-share" data-image="/images/relay-protection/ch02-02.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论"><img class="cover" src="/images/relay-protection/ch01-01.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">电力系统继电保护笔记（一）：第一章 绪论</div></div><div class="info-2"><div class="info-item-1"> 本系列整理自《电力系统继电保护》全套手写学习笔记（共 53 页原图），完整保留各章节原始推导步骤、整定公式与手绘电路&#x2F;相量图，并在每章末尾附上网格化对比总结表，便于变电运维与专业备考查阅。  📚 电力系统继电保护笔记系列导航 第一章：绪论（本文） 第二章：电网的电流保护（三段式电流保护、接线方式、方向保护与零序保护） 第三章：电网的距离保护（阻抗特性、定值整定、分支系数、记忆电压、振荡闭锁与过渡电阻） 第四章：输电线路纵联保护（闭锁式方向纵联、纵联电流差动与电流相位保护） 第五章：自动重合闸（检同期&#x2F;检无压、前加速&#x2F;后加速与单相重合闸潜供电流） 第六章：电力变压器保护（瓦斯保护、差动保护、励磁涌流、相间后备与零序保护） 第八章：母线保护（母线差动保护、高阻抗母线保护与比相式母线保护）   一、电力系统的运行状态、故障类型与继电保护基本概念1. 电力系统的三种运行状态 正常状态：电压、电流、频率均保持在合理允许范围内。 不正常状态：过负荷、过电压、过频率、低频率、系统振荡等。 故障状态：短路、断线。  2. 电力系统故障类型 单相接地短路（最常见，...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护"><img class="cover" src="/images/relay-protection/ch03-09.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">电力系统继电保护笔记（三）：第三章 电网的距离保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 19～33 页及阻抗圆特性专页（共 14 张原图），从交流阻抗与功率因数角基础出发，完整推导三段式距离保护定值整定、助增与外汲分支系数 $K_b$ 的影响、零序电流补偿系数 $K$ 与 $0^\circ$ 接线选相推导、方向圆&#x2F;全阻抗圆&#x2F;偏移圆方程、出口三相短路记忆电压比相推导、电力系统振荡闭锁以及单&#x2F;双电源下过渡电阻 $R_g$ 引起的拒动、超越与稳态超越，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护（本文） 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、交流电路的复阻抗、导纳与功率因数角基础1. 复阻抗与交流欧姆定律 阻抗和导纳可视为交流电路中的欧姆定律：$$U = I R \implies \dot{U} = \dot{I} \cdot Z, \qquad Z = R + jX$$ 三种基本元件的电压电流相量关系： 电阻 $R$：$\dot{U} = \dot{I} \cdot R$（$\dot...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%83%EF%BC%89%E6%AF%8D%E7%BA%BF%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（七）：第八章 母线保护"><img class="cover" src="/images/relay-protection/ch08-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（七）：第八章 母线保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 54～55 页（共 2 张原图，收官篇），系统讲解变电站枢钮母线保护的两大技术路线——母线电流差动保护（完全差动整定、比率制动母差、区外严重短路导致故障支路 TA 深度饱和误动机理及高阻抗电压型母线保护解决方案）与比相式母线保护，并在文末附上母线保护全套对比归纳表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护（本文）   一、母线保护的分类与母线电流差动保护整定1. 母线保护的两大基本分类 母线电流差动保护（包括完全电流差动、比率制动式母线差动、高阻抗电压型母线差动等）； 比相式母线保护（仅比较母线各连接支路电流的相位）。  2. 母线完全电流差动保护的工作原理与整定计算将母线上连接的所有电源支路与负荷出线支路均装设同变比的电流互感器（TA），统一规定以各支路电流流入母线的方向为正方向（$+$）：  母线正常运行或母线区外故障时：根据 KCL，流入母线的电流之和恒等于流出母线的电流之和，差动电流为零（仅含微小不平衡电...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论"><img class="cover" src="/images/relay-protection/ch01-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（一）：第一章 绪论</div></div><div class="info-2"><div class="info-item-1"> 本系列整理自《电力系统继电保护》全套手写学习笔记（共 53 页原图），完整保留各章节原始推导步骤、整定公式与手绘电路&#x2F;相量图，并在每章末尾附上网格化对比总结表，便于变电运维与专业备考查阅。  📚 电力系统继电保护笔记系列导航 第一章：绪论（本文） 第二章：电网的电流保护（三段式电流保护、接线方式、方向保护与零序保护） 第三章：电网的距离保护（阻抗特性、定值整定、分支系数、记忆电压、振荡闭锁与过渡电阻） 第四章：输电线路纵联保护（闭锁式方向纵联、纵联电流差动与电流相位保护） 第五章：自动重合闸（检同期&#x2F;检无压、前加速&#x2F;后加速与单相重合闸潜供电流） 第六章：电力变压器保护（瓦斯保护、差动保护、励磁涌流、相间后备与零序保护） 第八章：母线保护（母线差动保护、高阻抗母线保护与比相式母线保护）   一、电力系统的运行状态、故障类型与继电保护基本概念1. 电力系统的三种运行状态 正常状态：电压、电流、频率均保持在合理允许范围内。 不正常状态：过负荷、过电压、过频率、低频率、系统振荡等。 故障状态：短路、断线。  2. 电力系统故障类型 单相接地短路（最常见，...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/" title="电力系统继电保护笔记（五）：第五章 自动重合闸"><img class="cover" src="/images/relay-protection/ch05-01.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（五）：第五章 自动重合闸</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 42～45 页（共 4 张原图），完整梳理架空输电线路自动重合闸（ARC）的提出背景、分类（单相&#x2F;三相&#x2F;综合重合闸）、动作与整组复归流程、严禁重合的三种工况、双侧电源线路的检无压与检同期配合原则、自动重合闸与继电保护配合的前加速与后加速，以及超高压单相重合闸的选相与潜供电流机理，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸（本文） 第六章：电力变压器保护 第八章：母线保护   一、自动重合闸（ARC）的基本概念、分类与动作规则1. 为什么要采用自动重合闸？ 瞬时性故障占绝大多数：实际电力系统（尤其是架空输电线路）运行中，绝大多数短路故障属于瞬时性故障（如雷击闪络、大风吹碰树枝、鸟害&#x2F;小动物短接等）。当故障发生后，由于继电保护装置动作迅速，一次设备本身通常并未受到永久性物理损伤。 故障电弧与异物的自清除效应：短路点电流极大，在极短时间内释放的电弧热量足以烧断树枝等异物；断路器跳闸切断电源后，故障点电弧熄灭、...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%85%AD%EF%BC%89%E7%94%B5%E5%8A%9B%E5%8F%98%E5%8E%8B%E5%99%A8%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（六）：第六章 电力变压器保护"><img class="cover" src="/images/relay-protection/ch06-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（六）：第六章 电力变压器保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 46～53 页（共 8 张原图），全面涵盖电力变压器的非电量主保护（轻&#x2F;重瓦斯保护）、电量主保护（纵联差动保护、$\text{Yd11}$ 相位补偿、四大不平衡电流成因与对策）、励磁涌流产生机理与三大鉴别方法（间断角 $&gt;65^\circ$、二次谐波制动 $15\%\sim 20\%$、速饱和变流器）、相间短路后备保护三级演进（过流 $\to$ 低电压过流 $\to$ 复合电压过流），以及接地与不接地分级绝缘变压器的零序&#x2F;放电间隙保护与自耦变压器零序电流提取铁律，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护（本文） 第八章：母线保护   一、变压器非电量主保护：瓦斯保护（气体保护）油浸式电力变压器在油箱与油枕（储油柜）之间的连接油管上串装有气体继电器（瓦斯继电器）（安装时油箱顶盖及连通管微向油枕方向倾斜抬高，便于故障分解气体沿管道上升进入气体继电器）。当油箱内部发生匝间短路、铁芯烧损、...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护"><img class="cover" src="/images/relay-protection/ch03-09.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（三）：第三章 电网的距离保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 19～33 页及阻抗圆特性专页（共 14 张原图），从交流阻抗与功率因数角基础出发，完整推导三段式距离保护定值整定、助增与外汲分支系数 $K_b$ 的影响、零序电流补偿系数 $K$ 与 $0^\circ$ 接线选相推导、方向圆&#x2F;全阻抗圆&#x2F;偏移圆方程、出口三相短路记忆电压比相推导、电力系统振荡闭锁以及单&#x2F;双电源下过渡电阻 $R_g$ 引起的拒动、超越与稳态超越，章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护（本文） 第四章：输电线路纵联保护 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、交流电路的复阻抗、导纳与功率因数角基础1. 复阻抗与交流欧姆定律 阻抗和导纳可视为交流电路中的欧姆定律：$$U = I R \implies \dot{U} = \dot{I} \cdot Z, \qquad Z = R + jX$$ 三种基本元件的电压电流相量关系： 电阻 $R$：$\dot{U} = \dot{I} \cdot R$（$\dot...</div></div></div></a><a class="pagination-related" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"><img class="cover" src="/images/relay-protection/ch04-02.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="info-item-2">电力系统继电保护笔记（四）：第四章 输电线路纵联保护</div></div><div class="info-2"><div class="info-item-1"> 本章对应手写笔记第 34～41 页（共 8 张原图），系统梳理 $110\text{ kV}$ 及以上高压电网输电线路纵联保护的通信通道与分类体系、闭锁式方向纵联保护（发信&#x2F;停信逻辑及非全相运行、双回线功率倒向、空载合闸电容电流三大误动原因与对策）、纵联电流差动保护与比率制动特性，以及纵联电流相位（相差高频）保护（间断角、误差闭锁角公式与极端工况下的相继动作），章末附完整网格化总结表。  📚 电力系统继电保护笔记系列导航 第一章：绪论 第二章：电网的电流保护 第三章：电网的距离保护 第四章：输电线路纵联保护（本文） 第五章：自动重合闸 第六章：电力变压器保护 第八章：母线保护   一、输电线路纵联保护的适用范围、构成与分类1. 为什么高压电网必须采用纵联保护？仅靠单端电气量测量的三段式电流&#x2F;距离保护无法实现“无延时（$0\text{ s}$）切除本线路 $100\%$ 全长故障”（其Ⅰ段只能保护全长的 $80\% \sim 85\%$，末端 $15\% \sim 20\%$ 故障必须靠带 $0.3 \sim 0.5\text{ s}$ 延时的Ⅱ段切除）。 ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/mulu.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Lambert</div><div class="author-info-description">活着的痕迹</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">87</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">35</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>关注我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">这是我的博客</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%93%9A-%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"><span class="toc-number">1.</span> <span class="toc-text">📚 电力系统继电保护笔记系列导航</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F%E4%B8%8E%E7%9F%AD%E8%B7%AF%E7%94%B5%E6%B5%81%E8%AE%A1%E7%AE%97%E5%9F%BA%E7%A1%80%EF%BC%88%E2%80%9C%E5%A4%A7%E4%B8%89%E2%80%9D%E4%B8%8E%E2%80%9C%E5%B0%8F%E4%BA%8C%E2%80%9D%EF%BC%89"><span class="toc-number"></span> <span class="toc-text">一、运行方式与短路电流计算基础（“大三”与“小二”）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%9C%80%E5%A4%A7%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F%E4%B8%8E%E6%9C%80%E5%B0%8F%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F"><span class="toc-number">1.</span> <span class="toc-text">1. 最大运行方式与最小运行方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%9F%AD%E8%B7%AF%E7%94%B5%E6%B5%81%E8%AE%A1%E7%AE%97%E5%85%AC%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">2. 短路电流计算公式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E2%80%9C%E5%A4%A7%E4%B8%89%E2%80%9D%E4%B8%8E%E2%80%9C%E5%B0%8F%E4%BA%8C%E2%80%9D"><span class="toc-number">3.</span> <span class="toc-text">3. “大三”与“小二”</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E6%AE%B5%E5%BC%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E6%80%BB%E8%A7%88%E4%B8%8E%E5%90%84%E6%AE%B5%E6%95%B4%E5%AE%9A%E6%8E%A8%E5%AF%BC"><span class="toc-number"></span> <span class="toc-text">二、三段式电流保护总览与各段整定推导</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%89%E6%AE%B5%E5%BC%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E6%95%B4%E4%BD%93%E6%9E%84%E6%88%90"><span class="toc-number">1.</span> <span class="toc-text">1. 三段式电流保护的整体构成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%94%B5%E6%B5%81%E2%85%A0%E6%AE%B5%EF%BC%9A%E6%97%A0%E6%97%B6%E9%99%90%E7%94%B5%E6%B5%81%E9%80%9F%E6%96%AD%E4%BF%9D%E6%8A%A4"><span class="toc-number">2.</span> <span class="toc-text">2. 电流Ⅰ段：无时限电流速断保护</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%94%B5%E6%B5%81%E2%85%A1%E6%AE%B5%EF%BC%9A%E9%99%90%E6%97%B6%E7%94%B5%E6%B5%81%E9%80%9F%E6%96%AD%E4%BF%9D%E6%8A%A4"><span class="toc-number">3.</span> <span class="toc-text">3. 电流Ⅱ段：限时电流速断保护</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%881%EF%BC%89%E4%BF%9D%E6%8A%A4%E8%8C%83%E5%9B%B4%E4%B8%8E%E9%85%8D%E5%90%88%E8%A6%81%E6%B1%82"><span class="toc-number">3.1.</span> <span class="toc-text">（1）保护范围与配合要求</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%882%EF%BC%89%E7%94%B5%E6%B5%81%E2%85%A1%E6%AE%B5%E5%AE%9A%E5%80%BC%E8%AE%A1%E7%AE%97"><span class="toc-number">3.2.</span> <span class="toc-text">（2）电流Ⅱ段定值计算</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%883%EF%BC%89%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%B5%E6%B5%81%E2%85%A1%E6%AE%B5%E5%BB%B6%E6%97%B6%E8%A6%81%E8%AE%BE-$%5CDelta%20t%20=%200.3%5Ctext%7B%20s%7D%20%5Csim%200.5%5Ctext%7B%20s%7D$%EF%BC%9F"><span class="toc-number">3.3.</span> <span class="toc-text">（3）为什么电流Ⅱ段延时要设 $\Delta t &#x3D; 0.3\text{ s} \sim 0.5\text{ s}$？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%884%EF%BC%89%E7%94%B5%E6%B5%81%E2%85%A1%E6%AE%B5%E7%81%B5%E6%95%8F%E5%BA%A6%E6%A0%A1%E9%AA%8C"><span class="toc-number">3.4.</span> <span class="toc-text">（4）电流Ⅱ段灵敏度校验</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%885%EF%BC%89%E4%B8%BA%E4%BB%80%E4%B9%88%E7%81%B5%E6%95%8F%E7%B3%BB%E6%95%B0-$K_%7B%5Ctext%7Bsen%7D%7D$-%E8%A6%81%E5%A4%A7%E4%BA%8E-$1.3%20%5Csim%201.5$%EF%BC%9F"><span class="toc-number">3.5.</span> <span class="toc-text">（5）为什么灵敏系数 $K_{\text{sen}}$ 要大于 $1.3 \sim 1.5$？</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%94%B5%E6%B5%81%E2%85%A2%E6%AE%B5%EF%BC%9A%E5%AE%9A%E6%97%B6%E9%99%90%E8%BF%87%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4"><span class="toc-number">4.</span> <span class="toc-text">4. 电流Ⅲ段：定时限过电流保护</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%881%EF%BC%89%E7%94%B5%E6%B5%81%E2%85%A2%E6%AE%B5%E5%AE%9A%E5%80%BC%E8%AE%A1%E7%AE%97"><span class="toc-number">4.1.</span> <span class="toc-text">（1）电流Ⅲ段定值计算</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%882%EF%BC%89%E7%94%B5%E6%B5%81%E7%BB%A7%E7%94%B5%E5%99%A8%E7%9A%84%E7%BB%A7%E7%94%B5%E7%89%B9%E6%80%A7%EF%BC%88%E8%BF%9F%E6%BB%9E%E5%9B%9E%E7%8E%AF%E7%89%B9%E6%80%A7%EF%BC%89"><span class="toc-number">4.2.</span> <span class="toc-text">（2）电流继电器的继电特性（迟滞回环特性）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%883%EF%BC%89%E7%94%B5%E6%B5%81%E2%85%A2%E6%AE%B5%E5%8A%A8%E4%BD%9C%E6%97%B6%E9%99%90%E7%9A%84%E9%98%B6%E6%A2%AF%E5%8E%9F%E5%88%99%E8%AE%A1%E7%AE%97"><span class="toc-number">4.3.</span> <span class="toc-text">（3）电流Ⅲ段动作时限的阶梯原则计算</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E6%8E%A5%E7%BA%BF%E6%96%B9%E5%BC%8F%E4%B8%8E-$%5Ctext%7BYd11%7D$-%E5%8F%98%E5%8E%8B%E5%99%A8%E4%B8%80%E4%BE%A7%E4%B8%A4%E7%9B%B8%E7%9F%AD%E8%B7%AF%E5%88%86%E6%9E%90"><span class="toc-number"></span> <span class="toc-text">三、电流保护的接线方式与 $\text{Yd11}$ 变压器一侧两相短路分析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%B8%B8%E7%94%A8%E6%8E%A5%E7%BA%BF%E6%96%B9%E5%BC%8F"><span class="toc-number">1.</span> <span class="toc-text">1. 电流保护的两种常用接线方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%A4%E7%9B%B8%E6%98%9F%E5%BD%A2%E6%8E%A5%E7%BA%BF%E5%9C%A8%E4%B8%A4%E7%82%B9%E6%8E%A5%E5%9C%B0%E7%9F%AD%E8%B7%AF%E6%97%B6%E7%9A%84%E5%8A%A8%E4%BD%9C%E6%80%A7%E8%83%BD%EF%BC%88$%5Cdfrac%7B2%7D%7B3%7D$-%E6%A6%82%E7%8E%87%E6%A0%A1%E9%AA%8C%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">2. 两相星形接线在两点接地短路时的动作性能（$\dfrac{2}{3}$ 概率校验）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-$%5Ctext%7BYd11%7D$-%E5%8F%98%E5%8E%8B%E5%99%A8%E4%B8%89%E8%A7%92%E5%BD%A2%EF%BC%88$%5CDelta$%EF%BC%89%E4%BE%A7%E5%8F%91%E7%94%9F%E4%B8%A4%E7%9B%B8%E7%9F%AD%E8%B7%AF%E6%97%B6%E7%9A%84%E7%94%B5%E6%B5%81%E5%88%86%E5%B8%83%E6%8E%A8%E5%AF%BC"><span class="toc-number">3.</span> <span class="toc-text">3. $\text{Yd11}$ 变压器三角形（$\Delta$）侧发生两相短路时的电流分布推导</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-$%5Ctext%7BYd11%7D$-%E5%8F%98%E5%8E%8B%E5%99%A8%E6%98%9F%E5%BD%A2%EF%BC%88$%5Ctext%7BY%7D$%EF%BC%89%E4%BE%A7%E5%8F%91%E7%94%9F%E4%B8%A4%E7%9B%B8%E7%9F%AD%E8%B7%AF%E6%97%B6%E7%9A%84%E7%94%B5%E6%B5%81%E5%88%86%E5%B8%83%E6%8E%A8%E5%AF%BC"><span class="toc-number">4.</span> <span class="toc-text">4. $\text{Yd11}$ 变压器星形（$\text{Y}$）侧发生两相短路时的电流分布推导</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%8F%8C%E4%BE%A7%E7%94%B5%E6%BA%90%E7%BD%91%E7%BB%9C%E7%9A%84%E6%96%B9%E5%90%91%E6%80%A7%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4"><span class="toc-number"></span> <span class="toc-text">四、双侧电源网络的方向性电流保护</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%B8%AD%E6%80%A7%E7%82%B9%E7%9B%B4%E6%8E%A5%E6%8E%A5%E5%9C%B0%EF%BC%88%E5%A4%A7%E7%94%B5%E6%B5%81%E6%8E%A5%E5%9C%B0%EF%BC%89%E7%B3%BB%E7%BB%9F%E7%9A%84%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4"><span class="toc-number"></span> <span class="toc-text">五、中性点直接接地（大电流接地）系统的零序电流保护</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%A4%A7%E7%94%B5%E6%B5%81%E6%8E%A5%E5%9C%B0%E7%B3%BB%E7%BB%9F%E7%9A%84%E9%9B%B6%E5%BA%8F%E5%88%86%E9%87%8F%E5%88%86%E5%B8%83%E8%A7%84%E5%BE%8B"><span class="toc-number">1.</span> <span class="toc-text">1. 大电流接地系统的零序分量分布规律</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%A6%82%E4%BD%95%E6%8F%90%E5%8F%96%E9%9B%B6%E5%BA%8F%E7%94%B5%E5%8E%8B-$3%5Cdot%7BU%7D_0$-%E4%B8%8E%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81-$3%5Cdot%7BI%7D_0$"><span class="toc-number">2.</span> <span class="toc-text">2. 如何提取零序电压 $3\dot{U}_0$ 与零序电流 $3\dot{I}_0$</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%B8%89%E6%AE%B5%E5%BC%8F%EF%BC%88%E5%8F%8A%E6%96%B9%E5%90%91%E6%80%A7%EF%BC%89%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E6%95%B4%E5%AE%9A%E4%B8%8E%E8%AF%84%E4%BB%B7"><span class="toc-number">3.</span> <span class="toc-text">3. 三段式（及方向性）零序电流保护的整定与评价</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%881%EF%BC%89%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E2%85%A0%E6%AE%B5%EF%BC%88%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E9%80%9F%E6%96%AD%EF%BC%89%E6%95%B4%E5%AE%9A%E4%B8%89%E5%8E%9F%E5%88%99%EF%BC%88%E5%8F%96%E5%A4%A7%E5%80%BC%EF%BC%89"><span class="toc-number">3.1.</span> <span class="toc-text">（1）零序电流Ⅰ段（零序电流速断）整定三原则（取大值）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%882%EF%BC%89%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E2%85%A1%E6%AE%B5%EF%BC%88%E9%9B%B6%E5%BA%8F%E9%99%90%E6%97%B6%E7%94%B5%E6%B5%81%E9%80%9F%E6%96%AD%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">（2）零序电流Ⅱ段（零序限时电流速断）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%883%EF%BC%89%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E2%85%A2%E6%AE%B5%EF%BC%88%E9%9B%B6%E5%BA%8F%E8%BF%87%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%EF%BC%89"><span class="toc-number">3.3.</span> <span class="toc-text">（3）零序电流Ⅲ段（零序过电流保护）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%884%EF%BC%89%E6%96%B9%E5%90%91%E6%80%A7%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4"><span class="toc-number">3.4.</span> <span class="toc-text">（4）方向性零序电流保护</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%EF%BC%885%EF%BC%89%E9%9B%B6%E5%BA%8F%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E4%BC%98%E7%BC%BA%E7%82%B9%E8%AF%84%E4%BB%B7"><span class="toc-number">3.5.</span> <span class="toc-text">（5）零序电流保护的优缺点评价</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E4%B8%AD%E6%80%A7%E7%82%B9%E9%9D%9E%E7%9B%B4%E6%8E%A5%E6%8E%A5%E5%9C%B0%EF%BC%88%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A5%E5%9C%B0%EF%BC%89%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%B6%88%E5%BC%A7%E7%BA%BF%E5%9C%88%E8%A1%A5%E5%81%BF"><span class="toc-number"></span> <span class="toc-text">六、中性点非直接接地（小电流接地）系统与消弧线圈补偿</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A5%E5%9C%B0%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%88%86%E7%B1%BB%E4%B8%8E%E5%8D%95%E7%9B%B8%E6%8E%A5%E5%9C%B0%E7%89%B9%E5%BE%81"><span class="toc-number">1.</span> <span class="toc-text">1. 小电流接地系统的分类与单相接地特征</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%B6%88%E5%BC%A7%E7%BA%BF%E5%9C%88%E7%9A%84%E4%B8%89%E7%A7%8D%E8%A1%A5%E5%81%BF%E6%96%B9%E5%BC%8F"><span class="toc-number">2.</span> <span class="toc-text">2. 消弧线圈的三种补偿方式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%F0%9F%93%8C-%E6%9C%AC%E7%AB%A0%E6%80%BB%E7%BB%93%E5%BD%92%E7%BA%B3"><span class="toc-number"></span> <span class="toc-text">📌 本章总结归纳</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%94%B5%E7%BD%91%E4%B8%89%E6%AE%B5%E5%BC%8F%E7%9B%B8%E9%97%B4%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4%E6%95%B4%E5%AE%9A%E4%B8%8E%E9%85%8D%E5%90%88%E6%80%BB%E8%A1%A8"><span class="toc-number">1.</span> <span class="toc-text">1. 电网三段式相间电流保护整定与配合总表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%A4%A7%E7%94%B5%E6%B5%81%E6%8E%A5%E5%9C%B0%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%B0%8F%E7%94%B5%E6%B5%81%E6%8E%A5%E5%9C%B0%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%9C%B0%E6%95%85%E9%9A%9C%E5%8F%8A%E4%BF%9D%E6%8A%A4%E5%AF%B9%E6%AF%94%E8%A1%A8"><span class="toc-number">2.</span> <span class="toc-text">2. 大电流接地系统与小电流接地系统接地故障及保护对比表</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论"><img src="/images/relay-protection/ch01-01.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（一）：第一章 绪论"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%80%EF%BC%89%E7%BB%AA%E8%AE%BA/" title="电力系统继电保护笔记（一）：第一章 绪论">电力系统继电保护笔记（一）：第一章 绪论</a><time datetime="2026-12-11T17:07:00.000Z" title="发表于 2026-12-11 17:07:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（二）：第二章 电网的电流保护"><img src="/images/relay-protection/ch02-02.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（二）：第二章 电网的电流保护"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%8C%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（二）：第二章 电网的电流保护">电力系统继电保护笔记（二）：第二章 电网的电流保护</a><time datetime="2026-12-11T17:06:00.000Z" title="发表于 2026-12-11 17:06:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护"><img src="/images/relay-protection/ch03-09.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（三）：第三章 电网的距离保护"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89%E7%94%B5%E7%BD%91%E7%9A%84%E8%B7%9D%E7%A6%BB%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（三）：第三章 电网的距离保护">电力系统继电保护笔记（三）：第三章 电网的距离保护</a><time datetime="2026-12-11T17:05:00.000Z" title="发表于 2026-12-11 17:05:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"><img src="/images/relay-protection/ch04-02.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（四）：第四章 输电线路纵联保护"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E5%9B%9B%EF%BC%89%E8%BE%93%E7%94%B5%E7%BA%BF%E8%B7%AF%E7%BA%B5%E8%81%94%E4%BF%9D%E6%8A%A4/" title="电力系统继电保护笔记（四）：第四章 输电线路纵联保护">电力系统继电保护笔记（四）：第四章 输电线路纵联保护</a><time datetime="2026-12-11T17:04:00.000Z" title="发表于 2026-12-11 17:04:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/" title="电力系统继电保护笔记（五）：第五章 自动重合闸"><img src="/images/relay-protection/ch05-01.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="电力系统继电保护笔记（五）：第五章 自动重合闸"/></a><div class="content"><a class="title" href="/2026/12/11/%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E7%BB%A7%E7%94%B5%E4%BF%9D%E6%8A%A4%E7%AC%94%E8%AE%B0%EF%BC%88%E4%BA%94%EF%BC%89%E8%87%AA%E5%8A%A8%E9%87%8D%E5%90%88%E9%97%B8/" title="电力系统继电保护笔记（五）：第五章 自动重合闸">电力系统继电保护笔记（五）：第五章 自动重合闸</a><time datetime="2026-12-11T17:03:00.000Z" title="发表于 2026-12-11 17:03:00">2026-12-11</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By Lambert</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.2/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/custom.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
