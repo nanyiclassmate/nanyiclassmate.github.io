@@ -6,22 +6,26 @@
 <title>写日记</title>
 <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.1/lunar.min.js"></script>
 <style>
-  :root{--bg:#f5f6f8;--card:#fff;--text:#1f2329;--muted:#6b7280;--line:#e5e7eb;--brand:#2563eb;--brand2:#1d4ed8;--ok:#15803d;--err:#b91c1c}
+  :root{--bg:#f5f6f8;--card:#fff;--text:#1f2329;--muted:#6b7280;--line:#e5e7eb;--brand:#2563eb;--brand2:#1d4ed8;--ring:rgba(37,99,235,.12);--ok:#15803d;--err:#b91c1c}
+  body[data-author="liu"]{--bg:#fdf6f8;--line:#f3dce2;--brand:#e11d48;--brand2:#be123c;--ring:rgba(225,29,72,.14)}
   *{box-sizing:border-box}
-  body{margin:0;padding:28px 16px 60px;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  body{margin:0;padding:28px 16px 60px;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:background-color .2s}
   .wrap{max-width:820px;margin:0 auto}
   h1{font-size:24px;margin:0 0 4px}
-  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .switcher{display:inline-flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:14px}
+  .sw-btn{border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 16px;cursor:pointer}
+  .sw-btn.active{background:var(--brand);color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
   button{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:14px;padding:10px 14px;cursor:pointer}
   button:hover{border-color:var(--brand);color:var(--brand)}
   button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-  button.primary:hover{background:var(--brand2)}
+  button.primary:hover{background:var(--brand2);color:#fff}
   button:disabled{opacity:.5;cursor:not-allowed}
   label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
   input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit;font-size:14px;background:#fff;color:var(--text);outline:none}
-  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--ring)}
   textarea{min-height:420px;resize:vertical;line-height:1.9;font-size:15px}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .grid .wide{grid-column:span 2}
@@ -34,16 +38,21 @@
   @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-<body>
+<body data-author="me">
 <div class="wrap">
-  <h1>写日记</h1>
+  <h1 id="pageHeading">写日记</h1>
   <p class="sub">打开就是今天的格式，写完点「发布到博客」即可。点「保存到本地」会下载 .md 文件。</p>
+
+  <div class="switcher">
+    <button type="button" class="sw-btn active" id="tabMe">📝 我的日记</button>
+    <button type="button" class="sw-btn" id="tabLiu">🌸 刘是日记</button>
+  </div>
 
   <div class="toolbar">
     <button type="button" id="resetBtn">重新生成今日模板</button>
     <button type="button" id="saveBtn">保存到本地</button>
     <button type="button" id="copyBtn">复制全文</button>
-    <button type="button" class="primary" id="publishBtn">发布到博客</button>
+    <button type="button" class="primary" id="publishBtn">发布到「我的日记」</button>
   </div>
 
   <div class="card">
@@ -101,7 +110,10 @@
   </div>
 
   <div id="status"></div>
-  <p class="hint" style="margin-top:20px">手机也能写：<a href="https://nanyiclassmate.github.io/publish.html" target="_blank" rel="noopener">打开手机发布页</a></p>
+  <p class="hint" style="margin-top:20px">
+    手机也能写：<a href="https://nanyiclassmate.github.io/publish.html" target="_blank" rel="noopener">通用手机发布页</a> ｜
+    <a href="https://nanyiclassmate.github.io/publish-liu.html" target="_blank" rel="noopener">🌸 刘是日记手机专属页</a>
+  </p>
 </div>
 
 <script>
@@ -110,6 +122,12 @@
   var OWNER='nanyiclassmate', REPO='nanyiclassmate.github.io', BRANCH='source';
   var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
   var TOKEN_KEY='hexo_desktop_token';
+  var AUTHOR_KEY='hexo_desktop_author';
+  var PROFILES={
+    me:{heading:'📝 写日记',suffix:'日记',categories:'随笔/日记',tags:'随心记',btn:'发布到「我的日记」'},
+    liu:{heading:'🌸 刘是日记',suffix:'刘是日记',categories:'随笔/刘是日记',tags:'刘是日记',btn:'发布到「刘是日记」'}
+  };
+  var currentAuthor='me';
   var $ = function(id){return document.getElementById(id);};
   var statusEl=$('status');
 
@@ -141,10 +159,28 @@
     $('body').value=lines.join('\n');
   }
 
+  function applyAuthor(author,persist){
+    if(!PROFILES[author])author='me';
+    currentAuthor=author;
+    var prof=PROFILES[author];
+    document.body.setAttribute('data-author',author);
+    $('pageHeading').textContent=prof.heading;
+    $('tabMe').className='sw-btn'+(author==='me'?' active':'');
+    $('tabLiu').className='sw-btn'+(author==='liu'?' active':'');
+    $('categories').value=prof.categories;
+    $('tags').value=prof.tags;
+    $('publishBtn').textContent=prof.btn;
+    var d=$('date').value;
+    if(d&&(!($('title').value.trim())||/^\d{8}(刘是)?日记$/.test($('title').value.trim()))){
+      $('title').value=d.split('-').join('')+prof.suffix;
+    }
+    if(persist){try{localStorage.setItem(AUTHOR_KEY,author);}catch(e){}}
+  }
+
   function resetTemplate(){
     var d=$('date').value;
     var p=d.split('-');
-    $('title').value=p.join('')+'日记';
+    $('title').value=p.join('')+PROFILES[currentAuthor].suffix;
     $('weekday').textContent='（'+weekday(d)+'）';
     $('body').value=firstLine()+'\n早上，\n\n中午，\n\n晚上，\n';
     if(lunarPrefix(d)===null){say('农历库没加载出来，第一行请手动补农历日期。','err');}
@@ -206,9 +242,17 @@
     try{
       var t=localStorage.getItem(TOKEN_KEY);
       if(t){$('token').value=t;$('tokenHint').textContent='本机已保存 Token。';}
+      var sa=localStorage.getItem(AUTHOR_KEY);
+      if(sa&&PROFILES[sa])currentAuthor=sa;
     }catch(e){}
+    var m=/[?&]author=(liu|me)\b/i.exec(window.location.search||'');
+    if(m)currentAuthor=m[1].toLowerCase();
+
+    applyAuthor(currentAuthor,false);
     resetTemplate();
 
+    $('tabMe').addEventListener('click',function(){applyAuthor('me',true);});
+    $('tabLiu').addEventListener('click',function(){applyAuthor('liu',true);});
     $('date').addEventListener('change',resetTemplate);
     $('weather').addEventListener('change',function(){setFirstLine(firstLine());});
     $('resetBtn').addEventListener('click',resetTemplate);
