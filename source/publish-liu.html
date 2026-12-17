@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="刘是日记">
+<title>刘是日记 · 手机发布</title>
+<style>
+  :root {
+    --bg: #fdf6f8;
+    --card: #ffffff;
+    --text: #1f2329;
+    --muted: #6b7280;
+    --line: #f3dce2;
+    --brand: #e11d48;
+    --brand-dark: #be123c;
+    --brand-soft: #fff1f2;
+    --brand-ring: rgba(225, 29, 72, .14);
+    --ok: #15803d;
+    --err: #b91c1c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 40px);
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  h1 { font-size: 22px; margin: 0; }
+  .badge-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand);
+    background: var(--brand-soft);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sub { color: var(--muted); font-size: 13px; margin: 4px 0 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(225, 29, 72, .04);
+  }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+  input[type=text], input[type=password], input[type=date], textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 16px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-ring); }
+  textarea { min-height: 260px; resize: vertical; line-height: 1.75; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; min-width: 0; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--brand); }
+  details[open] summary { margin-bottom: 12px; }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button.primary-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(225, 29, 72, .18);
+  }
+  button.primary-btn:active { background: var(--brand-dark); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  #status { margin-top: 12px; font-size: 14px; white-space: pre-wrap; word-break: break-all; }
+  .ok { color: var(--ok); }
+  .err { color: var(--err); }
+  .token-row { display: flex; gap: 8px; align-items: center; }
+  .token-row input { flex: 1; }
+  .small-btn {
+    width: auto; border: 0; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600;
+    background: var(--brand-soft); color: var(--brand); flex: none; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-bar">
+    <h1>🌸 刘是日记</h1>
+    <a class="badge-link" href="/categories/%E9%9A%8F%E7%AC%94/%E5%88%98%E6%98%AF%E6%97%A5%E8%AE%B0/">查看专栏 →</a>
+  </div>
+  <p class="sub">写完点发布，约 1 分钟自动同步到博客「随笔 → 刘是日记」栏目。同一天再次发布会更新当天那篇。</p>
+
+  <div class="card">
+    <details id="tokenBox">
+      <summary>首次使用：填入密钥 Token（只需填一次）</summary>
+      <p class="hint" style="margin-top:12px">把共享的 GitHub Token（<code>github_pat_...</code>）粘贴到下面点「保存」即可。Token 只保存在你这部手机的浏览器里，以后每次打开直接写就行。</p>
+      <div class="token-row" style="margin-top:10px">
+        <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="small-btn" id="saveToken">保存</button>
+      </div>
+      <p class="hint" id="tokenHint"></p>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="date">日期</label>
+        <input type="date" id="date">
+      </div>
+      <div>
+        <label for="title">标题</label>
+        <input type="text" id="title" placeholder="20261217刘是日记">
+      </div>
+    </div>
+    <p class="hint">默认按「日期+刘是日记」命名，也可以改成任意喜欢的标题。</p>
+
+    <details style="margin-top:12px">
+      <summary style="font-size:13px">分类与标签（默认已填好，可不改）</summary>
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label for="categories">分类（用 / 分隔）</label>
+          <input type="text" id="categories" value="随笔/刘是日记">
+        </div>
+        <div>
+          <label for="tags">标签（用 / 分隔）</label>
+          <input type="text" id="tags" value="刘是日记">
+        </div>
+      </div>
+    </details>
+
+    <div style="margin-top:14px">
+      <label for="body">正文</label>
+      <textarea id="body" placeholder="记录今天的心情与小日常…… 🌸"></textarea>
+    </div>
+
+    <div style="margin-top:14px">
+      <label for="images">添加照片（可选，可多选）</label>
+      <input type="file" id="images" accept="image/*" multiple>
+      <p class="hint">选好的照片会自动附在日记末尾。</p>
+    </div>
+  </div>
+
+  <button type="button" class="primary-btn" id="publish">发布到「刘是日记」 🌸</button>
+  <div id="status"></div>
+
+  <p class="hint" style="margin-top:20px">
+    💡 <b>小贴士</b>：在手机浏览器点底部分享按钮 → <b>「添加到主屏幕」</b>，桌面上就会多出一个「刘是日记」图标，点开就能写。<br>
+    🔄 需要切换双人发布页？<a href="/publish.html">前往通用日记发布页</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var OWNER = 'nanyiclassmate';
+  var REPO = 'nanyiclassmate.github.io';
+  var BRANCH = 'source';
+  var SITE = 'https://nanyiclassmate.github.io';
+  var CAT_URL = SITE + '/categories/%E9%9A%8F%E7%AC%94/%E5%88%98%E6%98%AF%E6%97%A5%E8%AE%B0/';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
+  var TOKEN_KEY = 'hexo_publish_token';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var statusEl = $('status');
+
+  function setStatus(text, cls) {
+    statusEl.textContent = text;
+    statusEl.className = cls || '';
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function todayParts() {
+    var d = new Date();
+    return {
+      yyyy: d.getFullYear(),
+      mm: pad(d.getMonth() + 1),
+      dd: pad(d.getDate()),
+      hh: pad(d.getHours()),
+      mi: pad(d.getMinutes()),
+      ss: pad(d.getSeconds())
+    };
+  }
+
+  function initDefaults() {
+    var p = todayParts();
+    $('date').value = p.yyyy + '-' + p.mm + '-' + p.dd;
+    $('title').value = p.yyyy + p.mm + p.dd + '刘是日记';
+    try {
+      var saved = localStorage.getItem(TOKEN_KEY);
+      if (saved) {
+        $('token').value = saved;
+        $('tokenHint').textContent = '本机已保存 Token，可直接写日记。';
+      } else {
+        $('tokenBox').open = true;
+      }
+    } catch (e) {}
+
+    $('date').addEventListener('change', function () {
+      var v = $('date').value;
+      if (!v) return;
+      var old = $('title').value.trim();
+      if (!old || /^\d{8}(刘是)?日记$/.test(old)) {
+        $('title').value = v.split('-').join('') + '刘是日记';
+      }
+    });
+  }
+
+  function saveToken() {
+    var t = $('token').value.trim();
+    if (!t) {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      $('tokenHint').textContent = '已清除本机 Token。';
+      return;
+    }
+    try {
+      localStorage.setItem(TOKEN_KEY, t);
+      $('tokenHint').textContent = '已保存到本机浏览器！';
+      $('tokenBox').open = false;
+    } catch (e) {
+      $('tokenHint').textContent = '当前浏览器不支持本地存储，本次会话有效。';
+    }
+  }
+
+  function authHeaders() {
+    var t = '';
+    try { t = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    t = t || $('token').value.trim();
+    if (!t) throw new Error('请先展开顶部「首次使用：填入密钥 Token」填写并保存');
+    return {
+      'Authorization': 'Bearer ' + t,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  function b64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function splitList(s, fallback) {
+    var arr = (s || '').split(/[\/，,]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return arr.length ? arr : [fallback];
+  }
+
+  function safeName(s) {
+    return (s || '').replace(/[\\/:*?"<>|\r\n]/g, '-').trim();
+  }
+
+  function apiFetch(url, options, headers) {
+    return fetch(url, Object.assign({ headers: headers }, options || {})).then(function (res) {
+      if (res.status === 404 && (!options || !options.method || options.method === 'GET')) return null;
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          var msg = txt;
+          try { msg = JSON.parse(txt).message || txt; } catch (e) {}
+          throw new Error(msg + ' (HTTP ' + res.status + ')');
+        });
+      }
+      return res.json();
+    });
+  }
+
+  function readAsBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var s = String(reader.result);
+        resolve(s.slice(s.indexOf(',') + 1));
+      };
+      reader.onerror = function () { reject(new Error('读取照片失败: ' + file.name)); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function commitFile(path, contentB64, message, headers) {
+    var url = API + path;
+    return apiFetch(url + '?ref=' + BRANCH, null, headers).then(function (existing) {
+      var payload = { message: message, content: contentB64, branch: BRANCH };
+      if (existing && existing.sha) payload.sha = existing.sha;
+      return apiFetch(url, { method: 'PUT', body: JSON.stringify(payload) }, headers);
+    });
+  }
+
+  function publish() {
+    var headers;
+    try { headers = authHeaders(); } catch (e) { setStatus(e.message, 'err'); $('tokenBox').open = true; return; }
+
+    var title = safeName($('title').value.trim());
+    var d = $('date').value;
+    if (!title) { setStatus('请填写标题', 'err'); return; }
+    if (!d) { setStatus('请选择日期', 'err'); return; }
+    var body = $('body').value;
+    if (!body.trim()) { setStatus('正文不能为空哦', 'err'); return; }
+
+    var parts = d.split('-');
+    var cats = splitList($('categories').value, '随笔/刘是日记');
+    var tags = splitList($('tags').value, '刘是日记');
+    var now = todayParts();
+    var fm = '---\n' +
+      'title: ' + title + '\n' +
+      'date: ' + d + ' ' + now.hh + ':' + now.mi + ':' + now.ss + '\n' +
+      'categories:\n' + cats.map(function (c) { return '  - ' + c + '\n'; }).join('') +
+      'tags:\n' + tags.map(function (t) { return '  - ' + t + '\n'; }).join('') +
+      '---\n\n';
+
+    var files = Array.prototype.slice.call($('images').files);
+    var stamp = Date.now();
+    var imagePaths = files.map(function (f, i) {
+      var ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+      return { name: 'img_' + stamp + '_' + i + '.' + ext, file: f };
+    });
+    var imageText = imagePaths.map(function (img) {
+      return '\n{% asset_img ' + img.name + ' 插图 %}\n';
+    }).join('');
+    var content = fm + body.replace(/\s+$/, '') + '\n' + imageText;
+
+    var btn = $('publish');
+    btn.disabled = true;
+    setStatus(imagePaths.length ? '正在上传照片...' : '正在发布日记...');
+
+    var chain = Promise.resolve();
+    imagePaths.forEach(function (img) {
+      chain = chain.then(function () {
+        setStatus('正在上传照片 ' + img.name + '...');
+        return readAsBase64(img.file).then(function (b64data) {
+          return commitFile('source/_posts/' + title + '/' + img.name, b64data, 'add image for ' + title, headers);
+        });
+      });
+    });
+
+    chain.then(function () {
+      setStatus('正在提交日记...');
+      return commitFile('source/_posts/' + title + '.md', b64(content), 'post: ' + title, headers);
+    }).then(function () {
+      var postUrl = SITE + '/' + parts[0] + '/' + parts[1] + '/' + parts[2] + '/' + encodeURIComponent(title) + '/';
+      setStatus('🌸 发布成功！约 1 分钟后即可查看：\n' + postUrl + '\n\n刘是日记专栏：\n' + CAT_URL, 'ok');
+      $('body').value = '';
+      $('images').value = '';
+    }).catch(function (e) {
+      setStatus('发布失败：' + e.message, 'err');
+    }).then(function () {
+      btn.disabled = false;
+    });
+  }
+
+  initDefaults();
+  $('saveToken').addEventListener('click', saveToken);
+  $('publish').addEventListener('click', publish);
+})();
+</script>
+</body>
+</html>

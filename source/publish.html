@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日记发布">
 <title>手机日记发布</title>
 <style>
   :root {
@@ -15,8 +16,18 @@
     --line: #e5e7eb;
     --brand: #2563eb;
     --brand-dark: #1d4ed8;
+    --brand-soft: #eef2ff;
+    --brand-ring: rgba(37, 99, 235, .14);
     --ok: #15803d;
     --err: #b91c1c;
+  }
+  body[data-author="liu"] {
+    --bg: #fdf6f8;
+    --line: #f3dce2;
+    --brand: #e11d48;
+    --brand-dark: #be123c;
+    --brand-soft: #fff1f2;
+    --brand-ring: rgba(225, 29, 72, .14);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -25,10 +36,39 @@
     background: var(--bg);
     color: var(--text);
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    transition: background-color .2s ease;
   }
   .wrap { max-width: 640px; margin: 0 auto; }
   h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .switcher {
+    display: flex;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .sw-btn {
+    flex: 1;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all .18s ease;
+  }
+  .sw-btn.active {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 2px 6px var(--brand-ring);
+  }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -49,17 +89,16 @@
     color: var(--text);
     outline: none;
   }
-  input:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  input:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-ring); }
   textarea { min-height: 260px; resize: vertical; line-height: 1.7; }
   .row { display: flex; gap: 12px; }
   .row > div { flex: 1; min-width: 0; }
   .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
   details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--brand); }
   details[open] summary { margin-bottom: 12px; }
-  ol { padding-left: 20px; font-size: 13px; color: var(--muted); }
-  ol li { margin-bottom: 5px; }
-  a { color: var(--brand); }
-  button {
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button.primary-btn {
     width: 100%;
     border: 0;
     border-radius: 12px;
@@ -70,8 +109,9 @@
     font-weight: 600;
     padding: 14px;
     cursor: pointer;
+    transition: background-color .18s ease;
   }
-  button:active { background: var(--brand-dark); }
+  button.primary-btn:active { background: var(--brand-dark); }
   button:disabled { opacity: .55; cursor: not-allowed; }
   #status { margin-top: 12px; font-size: 14px; white-space: pre-wrap; word-break: break-all; }
   .ok { color: var(--ok); }
@@ -79,19 +119,25 @@
   .token-row { display: flex; gap: 8px; align-items: center; }
   .token-row input { flex: 1; }
   .small-btn {
-    width: auto; padding: 10px 14px; font-size: 14px; background: #eef2ff; color: var(--brand); flex: none;
+    width: auto; border: 0; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600;
+    background: var(--brand-soft); color: var(--brand); flex: none; cursor: pointer;
   }
 </style>
 </head>
-<body>
+<body data-author="me">
 <div class="wrap">
-  <h1>手机日记发布</h1>
-  <p class="sub">写完后点发布，博客会自动构建上线。同一天再次发布会更新当天那篇。</p>
+  <h1 id="pageHeading">📝 手机日记发布</h1>
+  <p class="sub" id="pageSub">写完后点发布，博客会自动构建上线。同一天再次发布会更新当天那篇。</p>
+
+  <div class="switcher" role="tablist" aria-label="选择日记本">
+    <button type="button" class="sw-btn active" id="tabMe" data-author="me">📝 我的日记</button>
+    <button type="button" class="sw-btn" id="tabLiu" data-author="liu">🌸 刘是日记</button>
+  </div>
 
   <div class="card">
     <details id="tokenBox">
-      <summary>GitHub Token 设置（只需填一次）</summary>
-      <p class="hint" style="margin-top:12px">在手机浏览器打开 github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens，生成后只勾选本仓库的 <b>Contents: Read and write</b>，有效期建议选 90 天以上。Token 只保存在这台设备的浏览器里，不会上传到任何服务器。</p>
+      <summary>GitHub Token 设置（每台手机只需填一次）</summary>
+      <p class="hint" style="margin-top:12px">打开 github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens，生成后只勾选博客仓库的 <b>Contents: Read and write</b>，有效期建议选 90 天以上（两人可共用同一个 Token）。Token 只保存在当前设备的浏览器里，不会上传到任何第三方服务器。</p>
       <div class="token-row" style="margin-top:10px">
         <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false">
         <button type="button" class="small-btn" id="saveToken">保存</button>
@@ -108,10 +154,10 @@
       </div>
       <div>
         <label for="title">标题</label>
-        <input type="text" id="title" placeholder="20261123日记">
+        <input type="text" id="title" placeholder="20261217日记">
       </div>
     </div>
-    <p class="hint">标题同时决定文章文件名和网址，建议保持「日期+日记」格式。</p>
+    <p class="hint" id="titleHint">标题同时决定文章文件名和网址，自动区分「日记」与「刘是日记」，两人同一天写互不覆盖。</p>
 
     <div class="row" style="margin-top:14px">
       <div>
@@ -132,14 +178,17 @@
     <div style="margin-top:14px">
       <label for="images">配图（可选，可多选）</label>
       <input type="file" id="images" accept="image/*" multiple>
-      <p class="hint">图片会插入到文末，正文里也可像平时一样自己写 Markdown。</p>
+      <p class="hint">图片会自动上传并插入到文末，正文里也可直接写 Markdown。</p>
     </div>
   </div>
 
-  <button type="button" id="publish">发布到博客</button>
+  <button type="button" class="primary-btn" id="publish">发布到「我的日记」</button>
   <div id="status"></div>
 
-  <p class="hint" style="margin-top:20px">iPhone 用户：在 Safari 里打开本页，点分享按钮 →「添加到主屏幕」，以后就像 App 一样打开。</p>
+  <p class="hint" style="margin-top:20px">
+    🌸 她的手机推荐直接收藏专属直达页：<a href="/publish-liu.html">打开「刘是日记」专属发布页</a><br>
+    📱 iPhone / 安卓用户：在浏览器打开对应页面 → 分享 / 菜单 →「添加到主屏幕」，即可像独立 App 一样使用。
+  </p>
 </div>
 
 <script>
@@ -151,7 +200,32 @@
   var SITE = 'https://nanyiclassmate.github.io';
   var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
   var TOKEN_KEY = 'hexo_publish_token';
+  var AUTHOR_KEY = 'hexo_publish_author';
 
+  var PROFILES = {
+    me: {
+      heading: '📝 手机日记发布',
+      docTitle: '手机日记发布',
+      suffix: '日记',
+      categories: '随笔/日记',
+      tags: '随心记',
+      placeholder: '今天……',
+      btnText: '发布到「我的日记」',
+      catUrl: SITE + '/categories/%E9%9A%8F%E7%AC%94/%E6%97%A5%E8%AE%B0/'
+    },
+    liu: {
+      heading: '🌸 刘是日记 · 手机发布',
+      docTitle: '刘是日记 · 手机发布',
+      suffix: '刘是日记',
+      categories: '随笔/刘是日记',
+      tags: '刘是日记',
+      placeholder: '记录今天的小日常…… 🌸',
+      btnText: '发布到「刘是日记」',
+      catUrl: SITE + '/categories/%E9%9A%8F%E7%AC%94/%E5%88%98%E6%98%AF%E6%97%A5%E8%AE%B0/'
+    }
+  };
+
+  var currentAuthor = 'me';
   var $ = function (id) { return document.getElementById(id); };
   var statusEl = $('status');
 
@@ -174,34 +248,99 @@
     };
   }
 
+  function dateCompact() {
+    var v = $('date').value;
+    if (v) return v.split('-').join('');
+    var p = todayParts();
+    return '' + p.yyyy + p.mm + p.dd;
+  }
+
+  function isAutoTitle(val) {
+    return !val || /^\d{8}(刘是)?日记$/.test(val.trim());
+  }
+
+  function applyAuthor(author, persist) {
+    if (!PROFILES[author]) author = 'me';
+    currentAuthor = author;
+    var prof = PROFILES[author];
+
+    document.body.setAttribute('data-author', author);
+    document.title = prof.docTitle;
+    $('pageHeading').textContent = prof.heading;
+    $('tabMe').className = 'sw-btn' + (author === 'me' ? ' active' : '');
+    $('tabLiu').className = 'sw-btn' + (author === 'liu' ? ' active' : '');
+
+    var dc = dateCompact();
+    $('title').placeholder = dc + prof.suffix;
+    if (isAutoTitle($('title').value)) {
+      $('title').value = dc + prof.suffix;
+    }
+    $('categories').value = prof.categories;
+    $('tags').value = prof.tags;
+    $('body').placeholder = prof.placeholder;
+    $('publish').textContent = prof.btnText;
+
+    if (persist) {
+      try { localStorage.setItem(AUTHOR_KEY, author); } catch (e) {}
+    }
+  }
+
+  function detectInitialAuthor() {
+    var m = /[?&]author=(liu|me)\b/i.exec(window.location.search || '');
+    if (m) return m[1].toLowerCase();
+    try {
+      var savedAuthor = localStorage.getItem(AUTHOR_KEY);
+      if (savedAuthor && PROFILES[savedAuthor]) return savedAuthor;
+    } catch (e) {}
+    return 'me';
+  }
+
   function initDefaults() {
     var p = todayParts();
     $('date').value = p.yyyy + '-' + p.mm + '-' + p.dd;
-    $('title').value = p.yyyy + p.mm + p.dd + '日记';
-    var saved = localStorage.getItem(TOKEN_KEY);
-    if (saved) {
-      $('token').value = saved;
-      $('tokenHint').textContent = '本机已保存 Token。';
-    }
+
+    try {
+      var saved = localStorage.getItem(TOKEN_KEY);
+      if (saved) {
+        $('token').value = saved;
+        $('tokenHint').textContent = '本机已保存 Token。';
+      }
+    } catch (e) {}
+
+    applyAuthor(detectInitialAuthor(), false);
+
     $('date').addEventListener('change', function () {
       var v = $('date').value;
       if (!v) return;
-      var parts = v.split('-');
-      var old = $('title').value;
-      if (/^\d{8}日记$/.test(old)) $('title').value = parts.join('') + '日记';
+      if (isAutoTitle($('title').value)) {
+        $('title').value = v.split('-').join('') + PROFILES[currentAuthor].suffix;
+      }
     });
+
+    $('tabMe').addEventListener('click', function () { applyAuthor('me', true); });
+    $('tabLiu').addEventListener('click', function () { applyAuthor('liu', true); });
   }
 
   function saveToken() {
     var t = $('token').value.trim();
-    if (!t) { localStorage.removeItem(TOKEN_KEY); $('tokenHint').textContent = '已清除本机 Token。'; return; }
-    localStorage.setItem(TOKEN_KEY, t);
-    $('tokenHint').textContent = '已保存到本机浏览器。';
-    $('tokenBox').open = false;
+    if (!t) {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      $('tokenHint').textContent = '已清除本机 Token。';
+      return;
+    }
+    try {
+      localStorage.setItem(TOKEN_KEY, t);
+      $('tokenHint').textContent = '已保存到本机浏览器。';
+      $('tokenBox').open = false;
+    } catch (e) {
+      $('tokenHint').textContent = '当前浏览器不支持本地存储，本次会话有效。';
+    }
   }
 
   function authHeaders() {
-    var t = localStorage.getItem(TOKEN_KEY) || $('token').value.trim();
+    var t = '';
+    try { t = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    t = t || $('token').value.trim();
     if (!t) throw new Error('请先填写并保存 GitHub Token');
     return {
       'Authorization': 'Bearer ' + t,
@@ -271,11 +410,13 @@
     if (!body.trim()) { setStatus('正文不能为空', 'err'); return; }
 
     var parts = d.split('-');
+    var prof = PROFILES[currentAuthor];
     var cats = splitList($('categories').value, '随笔');
-    var tags = splitList($('tags').value, '随心记');
+    var tags = splitList($('tags').value, prof.tags);
+    var now = todayParts();
     var fm = '---\n' +
       'title: ' + title + '\n' +
-      'date: ' + d + ' ' + todayParts().hh + ':' + todayParts().mi + ':' + todayParts().ss + '\n' +
+      'date: ' + d + ' ' + now.hh + ':' + now.mi + ':' + now.ss + '\n' +
       'categories:\n' + cats.map(function (c) { return '  - ' + c + '\n'; }).join('') +
       'tags:\n' + tags.map(function (t) { return '  - ' + t + '\n'; }).join('') +
       '---\n\n';
@@ -293,7 +434,7 @@
 
     var btn = $('publish');
     btn.disabled = true;
-    setStatus('正在上传图片...');
+    setStatus(imagePaths.length ? '正在上传图片...' : '正在提交文章...');
 
     var chain = Promise.resolve();
     imagePaths.forEach(function (img) {
@@ -310,7 +451,7 @@
       return commitFile('source/_posts/' + title + '.md', b64(content), 'post: ' + title, headers);
     }).then(function () {
       var postUrl = SITE + '/' + parts[0] + '/' + parts[1] + '/' + parts[2] + '/' + encodeURIComponent(title) + '/';
-      setStatus('发布成功！约 1 分钟后打开：\n' + postUrl + '\n\n构建进度：https://github.com/' + OWNER + '/' + REPO + '/actions', 'ok');
+      setStatus('发布成功！约 1 分钟后打开：\n' + postUrl + '\n\n栏目主页：' + prof.catUrl + '\n构建进度：https://github.com/' + OWNER + '/' + REPO + '/actions', 'ok');
       $('body').value = '';
       $('images').value = '';
     }).catch(function (e) {
